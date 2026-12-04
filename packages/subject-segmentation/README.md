@@ -104,7 +104,7 @@ processImage(options: ProcessImageOptions) => Promise<ProcessImageResult>
 
 Performs segmentation on an input image.
 
-Only available on Android and iOS.
+Only available on Android.
 
 | Param         | Type                                                                |
 | ------------- | ------------------------------------------------------------------- |
