@@ -171,11 +171,11 @@ const startScan = async () => {
   // In this case we set a class `barcode-scanner-active`, which then contains certain CSS rules for our app.
   document.querySelector('body')?.classList.add('barcode-scanner-active');
 
-  // Add the `barcodeScanned` listener
+  // Add the `barcodesScanned` listener
   const listener = await BarcodeScanner.addListener(
-    'barcodeScanned',
-    async result => {
-      console.log(result.barcode);
+    'barcodesScanned',
+    async event => {
+      console.log(event.barcodes);
     },
   );
 
@@ -207,14 +207,14 @@ const scanSingleBarcode = async () => {
     document.querySelector('body')?.classList.add('barcode-scanner-active');
 
     const listener = await BarcodeScanner.addListener(
-      'barcodeScanned',
-      async result => {
+      'barcodesScanned',
+      async event => {
         await listener.remove();
         document
           .querySelector('body')
           ?.classList.remove('barcode-scanner-active');
         await BarcodeScanner.stopScan();
-        resolve(result.barcode);
+        resolve(event.barcodes[0]);
       },
     );
 

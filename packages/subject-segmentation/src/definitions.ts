@@ -4,7 +4,7 @@ export interface SubjectSegmentationPlugin {
   /**
    * Performs segmentation on an input image.
    *
-   * Only available on Android and iOS.
+   * Only available on Android.
    *
    * @since 7.2.0
    */
