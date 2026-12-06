@@ -21,7 +21,8 @@ The Document Scanner plugin is typically used whenever an app needs to digitize 
 
 | Plugin Version | Capacitor Version | Status         |
 | -------------- | ----------------- | -------------- |
-| 8.x.x          | >=8.x.x           | Active support |
+| 9.x.x          | >=9.x.x           | Active support |
+| 8.x.x          | 8.x.x             | Deprecated     |
 
 ## Installation
 
@@ -310,8 +311,7 @@ Result of a document scan operation.
 ## Notes
 
 - The ML Kit Document Scanner models, scanning logic, and UI flow are dynamically downloaded by Google Play services. Users might have to wait for these to download before the first use. You can use the isGoogleDocumentScannerModuleAvailable and installGoogleDocumentScannerModule methods to check for and install the module, and listen to the googleDocumentScannerModuleInstallProgress event for progress updates.
-- This API requires Android API level 21 or above.
-- It also requires a minimal device total RAM of 1.7GB. If lower, it returns an `MlKitException` with error code `UNSUPPORTED` when calling the API (this plugin will reject the promise).
+- The API requires a minimal device total RAM of 1.7GB. If lower, it returns an `MlKitException` with error code `UNSUPPORTED` when calling the API (this plugin will reject the promise).
 - Consider that generating document files takes time and requires processing power, so only request the output formats (JPEG, or PDF, or both) you actually need via the `resultFormats` option.
 
 ## FAQ
@@ -334,7 +334,7 @@ The `BASE` mode provides basic editing capabilities such as crop, rotate, and re
 
 ### Are there any device requirements?
 
-Yes, the API requires Android API level 21 or above and a minimal device total RAM of 1.7 GB. On devices with less RAM, the API returns an `MlKitException` with error code `UNSUPPORTED` and the plugin rejects the promise.
+Yes, the API requires a minimal device total RAM of 1.7 GB. On devices with less RAM, the API returns an `MlKitException` with error code `UNSUPPORTED` and the plugin rejects the promise.
 
 ### Can users import existing photos instead of scanning?
 

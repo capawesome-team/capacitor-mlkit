@@ -37,7 +37,8 @@ The Barcode Scanning plugin is typically used whenever an app needs to read a ba
 
 | Plugin Version | Capacitor Version | Status         |
 | -------------- | ----------------- | -------------- |
-| 8.x.x          | >=8.x.x           | Active support |
+| 9.x.x          | >=9.x.x           | Active support |
+| 8.x.x          | 8.x.x             | Deprecated     |
 | 7.x.x          | 7.x.x             | Deprecated     |
 | 6.x.x          | 6.x.x             | Deprecated     |
 | 5.x.x          | 5.x.x             | Deprecated     |
@@ -112,15 +113,15 @@ This can be useful if you encounter dependency conflicts with other plugins in y
 
 ### iOS
 
-#### Minimum Deployment Target
+#### CocoaPods
 
-Make sure to set the deployment target in your `ios/App/Podfile` to at least `15.5`:
+Capacitor creates new iOS projects with Swift Package Manager (SPM) by default. This plugin needs CocoaPods, so add the iOS platform with CocoaPods:
 
-```ruby
-platform :ios, '15.5'
+```bash
+npx cap add ios --packagemanager CocoaPods
 ```
 
-### Usage Description
+#### Usage Description
 
 Add the `NSCameraUsageDescription` key to the `ios/App/App/Info.plist` file, which tells the user why the app needs to use the camera:
 

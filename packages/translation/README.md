@@ -21,7 +21,8 @@ The Translation plugin is typically used to translate text directly on the devic
 
 | Plugin Version | Capacitor Version | Status         |
 | -------------- | ----------------- | -------------- |
-| 8.x.x          | >=8.x.x           | Active support |
+| 9.x.x          | >=9.x.x           | Active support |
+| 8.x.x          | 8.x.x             | Deprecated     |
 | 7.x.x          | 7.x.x             | Deprecated     |
 | 6.x.x          | 6.x.x             | Deprecated     |
 | 5.x.x          | 5.x.x             | Deprecated     |
@@ -62,12 +63,12 @@ This can be useful if you encounter dependency conflicts with other plugins in y
 
 ### iOS
 
-#### Minimum Deployment Target
+#### CocoaPods
 
-Make sure to set the deployment target in your `ios/App/Podfile` to at least `15.5`:
+Capacitor creates new iOS projects with Swift Package Manager (SPM) by default. This plugin needs CocoaPods, so add the iOS platform with CocoaPods:
 
-```ruby
-platform :ios, '15.5'
+```bash
+npx cap add ios --packagemanager CocoaPods
 ```
 
 ## Configuration
@@ -372,7 +373,7 @@ The `translate(...)` method requires a source language. You can use the ML Kit L
 
 ### Can I install this plugin using Swift Package Manager?
 
-No, this plugin only supports CocoaPods for iOS dependency management because the ML Kit SDK itself does not support Swift Package Manager. Also make sure to set the deployment target in your `ios/App/Podfile` to at least `15.5` (see [Installation](#installation)).
+No, this plugin only supports CocoaPods for iOS dependency management because the ML Kit SDK itself does not support Swift Package Manager. Add the iOS platform with CocoaPods as described in the [CocoaPods](#cocoapods) section.
 
 ## Related Plugins
 

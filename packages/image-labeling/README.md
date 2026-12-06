@@ -21,7 +21,8 @@ The Image Labeling plugin is typically used whenever an app needs to understand 
 
 | Plugin Version | Capacitor Version | Status         |
 | -------------- | ----------------- | -------------- |
-| 8.x.x          | >=8.x.x           | Active support |
+| 9.x.x          | >=9.x.x           | Active support |
+| 8.x.x          | 8.x.x             | Deprecated     |
 
 ## Installation
 
@@ -59,12 +60,12 @@ This can be useful if you encounter dependency conflicts with other plugins in y
 
 ### iOS
 
-#### Minimum Deployment Target
+#### CocoaPods
 
-Make sure to set the deployment target in your `ios/App/Podfile` to at least `15.5`:
+Capacitor creates new iOS projects with Swift Package Manager (SPM) by default. This plugin needs CocoaPods, so add the iOS platform with CocoaPods:
 
-```ruby
-platform :ios, '15.5'
+```bash
+npx cap add ios --packagemanager CocoaPods
 ```
 
 ## Configuration

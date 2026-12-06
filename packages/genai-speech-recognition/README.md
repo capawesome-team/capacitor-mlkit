@@ -32,7 +32,8 @@ Use the `checkFeatureStatus(...)` method to check whether the feature is availab
 
 | Plugin Version | Capacitor Version | Status         |
 | -------------- | ----------------- | -------------- |
-| 8.x.x          | >=8.x.x           | Active support |
+| 9.x.x          | >=9.x.x           | Active support |
+| 8.x.x          | 8.x.x             | Deprecated     |
 
 ## Installation
 
@@ -58,10 +59,6 @@ npx cap sync
 
 ### Android
 
-#### API level
-
-This plugin requires a minimum API level of 26. Make sure to set the `minSdkVersion` in your `variables.gradle` file to at least `26`. Note that the basic recognition mode is only supported on devices with API level 31 or higher.
-
 #### Permissions
 
 The plugin declares the `android.permission.RECORD_AUDIO` permission in its manifest, so no manual configuration is needed. The microphone permission is requested automatically when you start a recognition session. You can also check and request the permission manually using the `checkPermissions()` and `requestPermissions()` methods.
@@ -71,7 +68,6 @@ The plugin declares the `android.permission.RECORD_AUDIO` permission in its mani
 This plugin will use the following project variables (defined in your app’s `variables.gradle` file):
 
 - `$mlkitGenaiSpeechRecognitionVersion` version of `com.google.mlkit:genai-speech-recognition` (default: `1.0.0-alpha1`)
-- `$kotlinVersion` version of the Kotlin Gradle plugin (default: `2.2.20`)
 
 ## Usage
 
