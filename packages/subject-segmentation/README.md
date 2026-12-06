@@ -20,7 +20,8 @@ The Subject Segmentation plugin is typically used to separate the subject of a p
 
 | Plugin Version | Capacitor Version | Status         |
 | -------------- | ----------------- | -------------- |
-| 8.x.x          | >=8.x.x           | Active support |
+| 9.x.x          | >=9.x.x           | Active support |
+| 8.x.x          | 8.x.x             | Deprecated     |
 
 ## Installation
 
@@ -45,10 +46,6 @@ npx cap sync
 ```
 
 ### Android
-
-#### API level
-
-This plugin requires a minimum API level of 24.
 
 #### Metadata
 
@@ -258,7 +255,7 @@ Only available on Android.
 
 ### What are the requirements to use this plugin on Android?
 
-The plugin requires a minimum Android API level of 24. You also need to add the `com.google.mlkit.vision.DEPENDENCIES` meta data to your `AndroidManifest.xml` as described in the [Installation](#installation) section.
+You need to add the `com.google.mlkit.vision.DEPENDENCIES` meta data to your `AndroidManifest.xml` as described in the [Installation](#installation) section.
 
 ### Why do I need the Google Subject Segmentation module on Android?
 

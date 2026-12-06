@@ -36,7 +36,8 @@ Use the `checkFeatureStatus(...)` method to check whether the feature is availab
 
 | Plugin Version | Capacitor Version | Status         |
 | -------------- | ----------------- | -------------- |
-| 8.x.x          | >=8.x.x           | Active support |
+| 9.x.x          | >=9.x.x           | Active support |
+| 8.x.x          | 8.x.x             | Deprecated     |
 
 ## Installation
 
@@ -61,10 +62,6 @@ npx cap sync
 ```
 
 ### Android
-
-#### API level
-
-This plugin requires a minimum API level of 26. Make sure to set the `minSdkVersion` in your `variables.gradle` file to at least `26`.
 
 #### Variables
 
