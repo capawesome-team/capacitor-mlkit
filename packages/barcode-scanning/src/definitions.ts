@@ -235,7 +235,7 @@ export interface StartScanOptions {
   /**
    * Allow camera usage on iPad while in multitasking mode.
    *
-   * Only available on iOS (16.0+).
+   * Only available on iOS.
    *
    * @since 7.5.0
    * @default false
