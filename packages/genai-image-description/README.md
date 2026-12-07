@@ -24,7 +24,6 @@ The GenAI Image Description plugin is typically used to generate a natural-langu
 This plugin uses [Gemini Nano](https://developers.google.com/ml-kit/genai), which runs entirely on-device. It is only available on Android and has the following device requirements:
 
 - The device must support Gemini Nano (see [supported devices](https://developers.google.com/ml-kit/genai#supported_devices)).
-- The device must run Android API level 26 or higher.
 - The device must not have an unlocked bootloader.
 
 Use the `checkFeatureStatus(...)` method to check whether the feature is available on the device.
@@ -325,7 +324,7 @@ Remove all listeners for this plugin.
 
 ### What are the requirements to use this plugin?
 
-The image description is performed on-device by Gemini Nano. This requires a device that supports Gemini Nano, Android API level 26 or higher and a locked bootloader (see [Requirements](#requirements)). Use the `checkFeatureStatus(...)` method to check whether the feature is available on the device.
+The image description is performed on-device by Gemini Nano. This requires a device that supports Gemini Nano and has a locked bootloader (see [Requirements](#requirements)). Use the `checkFeatureStatus(...)` method to check whether the feature is available on the device.
 
 ### Why is this plugin only available on Android?
 

@@ -97,11 +97,9 @@ public protocol BarcodeScannerViewDelegate {
                 self.configureCaptureDevice(captureDevice)
 
                 // Allow camera usage while in iPad multitasking if enableMultitaskingCameraAccess setting is enabled
-                if #available(iOS 16.0, *) {
-                    if settings.enableMultitaskingCameraAccess
-                        && captureSession.isMultitaskingCameraAccessSupported {
-                        captureSession.isMultitaskingCameraAccessEnabled = true
-                    }
+                if settings.enableMultitaskingCameraAccess
+                    && captureSession.isMultitaskingCameraAccessSupported {
+                    captureSession.isMultitaskingCameraAccessEnabled = true
                 }
 
                 captureSession.commitConfiguration()
