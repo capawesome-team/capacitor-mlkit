@@ -51,17 +51,6 @@ npx cap sync
 
 **Attention**: This plugin **only supports CocoaPods** for iOS dependency management. Swift Package Manager (SPM) is not supported for the ML Kit SDK, see [this comment](https://github.com/googlesamples/mlkit/issues/180#issuecomment-1298964099).
 
-### Android
-
-#### Variables
-
-If needed, you can define the following project variables in your app’s `variables.gradle` file to change the default version of the dependencies:
-
-- `$mlkitPoseDetectionVersion` version of `com.google.mlkit:pose-detection` (default: `18.0.0-beta5`)
-- `$mlkitPoseDetectionAccurateVersion` version of `com.google.mlkit:pose-detection-accurate` (default: `18.0.0-beta5`)
-
-This can be useful if you encounter dependency conflicts with other plugins in your project.
-
 ### iOS
 
 #### CocoaPods

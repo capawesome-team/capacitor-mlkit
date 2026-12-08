@@ -15,3 +15,23 @@ This plugin now requires **Capacitor 9**. The minimum Android SDK version is **2
 ### Android variables
 
 The `kotlinVersion` variable is no longer used, because the Android Gradle Plugin now compiles Kotlin itself. The plugin ignores the variable if your app still sets it in its `variables.gradle` file.
+
+This plugin no longer reads the following variable from your app's `variables.gradle` file:
+
+- `mlkitGenaiSpeechRecognitionVersion` (`com.google.mlkit:genai-speech-recognition`)
+
+If you never set this variable, nothing changes for you. If you did, the plugin now ignores it and you can remove it, unless something else in your app still uses it.
+
+If you need another version of the library, set it in your app's `android/app/build.gradle` file:
+
+```groovy
+dependencies {
+    constraints {
+        implementation('com.google.mlkit:genai-speech-recognition') {
+            version {
+                strictly '<version>'
+            }
+        }
+    }
+}
+```

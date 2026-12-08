@@ -57,14 +57,6 @@ npm install @capacitor-mlkit/genai-proofreading
 npx cap sync
 ```
 
-### Android
-
-#### Variables
-
-This plugin will use the following project variables (defined in your app’s `variables.gradle` file):
-
-- `$mlkitGenaiProofreadingVersion` version of `com.google.mlkit:genai-proofreading` (default: `1.0.0-beta1`)
-
 ## Usage
 
 The following example shows how to check the feature status, download the feature and proofread a text.

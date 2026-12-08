@@ -57,14 +57,6 @@ npm install @capacitor-mlkit/genai-summarization
 npx cap sync
 ```
 
-### Android
-
-#### Variables
-
-This plugin will use the following project variables (defined in your app’s `variables.gradle` file):
-
-- `$mlkitGenaiSummarizationVersion` version of `com.google.mlkit:genai-summarization` (default: `1.0.0-beta1`)
-
 ## Usage
 
 The following example shows how to check the feature status, download the feature and summarize a text.

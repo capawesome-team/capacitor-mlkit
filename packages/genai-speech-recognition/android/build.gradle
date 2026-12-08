@@ -5,7 +5,6 @@ ext {
     androidxAppCompatVersion = rootProject.hasProperty('androidxAppCompatVersion') ? rootProject.ext.androidxAppCompatVersion : '1.8.0'
     androidxJunitVersion = rootProject.hasProperty('androidxJunitVersion') ? rootProject.ext.androidxJunitVersion : '1.3.0'
     androidxEspressoCoreVersion = rootProject.hasProperty('androidxEspressoCoreVersion') ? rootProject.ext.androidxEspressoCoreVersion : '3.7.0'
-    mlkitGenaiSpeechRecognitionVersion = rootProject.hasProperty('mlkitGenaiSpeechRecognitionVersion') ? rootProject.ext.mlkitGenaiSpeechRecognitionVersion : '1.0.0-alpha1'
 }
 
 buildscript {
@@ -61,7 +60,7 @@ dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar'])
     implementation project(':capacitor-android')
     implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
-    implementation "com.google.mlkit:genai-speech-recognition:$mlkitGenaiSpeechRecognitionVersion"
+    implementation 'com.google.mlkit:genai-speech-recognition:1.0.0-alpha1'
     testImplementation "junit:junit:$junitVersion"
     androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
     androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
