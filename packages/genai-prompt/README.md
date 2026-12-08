@@ -60,14 +60,6 @@ npm install @capacitor-mlkit/genai-prompt
 npx cap sync
 ```
 
-### Android
-
-#### Variables
-
-This plugin will use the following project variables (defined in your app’s `variables.gradle` file):
-
-- `$mlkitGenaiPromptVersion` version of `com.google.mlkit:genai-prompt` (default: `1.0.0-beta2`)
-
 ## Usage
 
 The following example shows how to check the feature status, download the feature and generate content from a prompt.

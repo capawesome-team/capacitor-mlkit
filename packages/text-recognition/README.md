@@ -52,20 +52,6 @@ npx cap sync
 
 This plugin bundles a separate model for each supported script (Latin, Chinese, Devanagari, Japanese, and Korean). Each model increases the size of your app by several megabytes. Keep this in mind when deciding which scripts your app actually needs.
 
-### Android
-
-#### Variables
-
-If needed, you can define the following project variables in your app’s `variables.gradle` file to change the default version of the dependencies:
-
-- `$mlkitTextRecognitionVersion` version of `com.google.mlkit:text-recognition` (default: `16.0.1`)
-- `$mlkitTextRecognitionChineseVersion` version of `com.google.mlkit:text-recognition-chinese` (default: `16.0.1`)
-- `$mlkitTextRecognitionDevanagariVersion` version of `com.google.mlkit:text-recognition-devanagari` (default: `16.0.1`)
-- `$mlkitTextRecognitionJapaneseVersion` version of `com.google.mlkit:text-recognition-japanese` (default: `16.0.1`)
-- `$mlkitTextRecognitionKoreanVersion` version of `com.google.mlkit:text-recognition-korean` (default: `16.0.1`)
-
-This can be useful if you encounter dependency conflicts with other plugins in your project.
-
 ### iOS
 
 #### CocoaPods

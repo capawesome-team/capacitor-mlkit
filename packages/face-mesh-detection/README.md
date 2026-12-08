@@ -47,16 +47,6 @@ npm install @capacitor-mlkit/face-mesh-detection
 npx cap sync
 ```
 
-### Android
-
-#### Variables
-
-If needed, you can define the following project variable in your app’s `variables.gradle` file to change the default version of the dependency:
-
-- `$mlkitFaceMeshDetectionVersion` version of `com.google.mlkit:face-mesh-detection` (default: `16.0.0-beta2`)
-
-This can be useful if you encounter dependency conflicts with other plugins in your project.
-
 ## Configuration
 
 No configuration required for this plugin.

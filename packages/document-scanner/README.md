@@ -46,16 +46,6 @@ npm install @capacitor-mlkit/document-scanner
 npx cap sync
 ```
 
-### Android
-
-#### Variables
-
-If needed, you can define the following project variable in your app’s `variables.gradle` file to change the default version of the dependency:
-
-- `$mlkitDocumentScannerVersion` version of `com.google.android.gms:play-services-mlkit-document-scanner` (default: `16.0.0`)
-
-This can be useful if you encounter dependency conflicts with other plugins in your project.
-
 ## Usage
 
 The following examples show how to scan a document and how to check and install the Google Document Scanner module.

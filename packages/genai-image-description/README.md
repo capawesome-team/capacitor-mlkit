@@ -57,14 +57,6 @@ npm install @capacitor-mlkit/genai-image-description
 npx cap sync
 ```
 
-### Android
-
-#### Variables
-
-This plugin will use the following project variables (defined in your app’s `variables.gradle` file):
-
-- `$mlkitGenaiImageDescriptionVersion` version of `com.google.mlkit:genai-image-description` (default: `1.0.0-beta1`)
-
 ## Usage
 
 The following example shows how to check the feature status, download the feature and describe an image.

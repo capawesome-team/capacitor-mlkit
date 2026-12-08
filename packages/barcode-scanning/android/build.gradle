@@ -7,9 +7,6 @@ ext {
     androidxCameraCoreVersion = rootProject.hasProperty('androidxCameraCoreVersion') ? rootProject.ext.androidxCameraCoreVersion : '1.5.2'
     androidxCameraLifecycleVersion = rootProject.hasProperty('androidxCameraLifecycleVersion') ? rootProject.ext.androidxCameraLifecycleVersion : '1.5.2'
     androidxCameraViewVersion = rootProject.hasProperty('androidxCameraViewVersion') ? rootProject.ext.androidxCameraViewVersion : '1.5.2'
-    listenableFutureVersion = rootProject.hasProperty('listenableFutureVersion') ? rootProject.ext.listenableFutureVersion : '1.0'
-    mlkitBarcodeScanningVersion = rootProject.hasProperty('mlkitBarcodeScanningVersion') ? rootProject.ext.mlkitBarcodeScanningVersion : '17.3.0'
-    playServicesCodeScannerVersion = rootProject.hasProperty('playServicesCodeScannerVersion') ? rootProject.ext.playServicesCodeScannerVersion : '16.1.0'
 }
 
 buildscript {
@@ -63,9 +60,9 @@ dependencies {
     implementation "androidx.camera:camera-core:$androidxCameraCoreVersion"
     implementation "androidx.camera:camera-lifecycle:$androidxCameraLifecycleVersion"
     implementation "androidx.camera:camera-view:$androidxCameraViewVersion"
-    implementation "com.google.guava:listenablefuture:$listenableFutureVersion"
-    implementation "com.google.mlkit:barcode-scanning:$mlkitBarcodeScanningVersion"
-    implementation "com.google.android.gms:play-services-code-scanner:$playServicesCodeScannerVersion"
+    implementation 'com.google.guava:listenablefuture:1.0'
+    implementation 'com.google.mlkit:barcode-scanning:17.3.0'
+    implementation 'com.google.android.gms:play-services-code-scanner:16.1.0'
     testImplementation "junit:junit:$junitVersion"
     androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
     androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
