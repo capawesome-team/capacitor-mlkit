@@ -3,7 +3,7 @@
 Unofficial Capacitor plugin for [ML Kit Barcode Scanning](https://developers.google.com/ml-kit/vision/barcode-scanning).[^1][^2]
 
 > [!TIP]
-> Looking for Swift Package Manager (SPM) support, a themeable fullscreen scanner UI on both Android and iOS, or an [embedded camera view](https://capawesome.io/blog/capacitor-embedded-barcode-scanner/)? Take a look at our new [Barcode Scanner plugin](https://capawesome.io/docs/sdks/capacitor/barcode-scanner/). It is a [Premium SDK](https://capawesome.io/sdks/) and a separate plugin that replaces ML Kit with AVFoundation and Vision on iOS.
+> Looking for stable Swift Package Manager (SPM) support, a themeable fullscreen scanner UI on both Android and iOS, or an [embedded camera view](https://capawesome.io/blog/capacitor-embedded-barcode-scanner/)? Take a look at our new [Barcode Scanner plugin](https://capawesome.io/docs/sdks/capacitor/barcode-scanner/). It is a [Premium SDK](https://capawesome.io/sdks/) and a separate plugin that replaces ML Kit with AVFoundation and Vision on iOS.
 
 <div class="capawesome-z29o10a">
   <a href="https://capawesome.io/" target="_blank">
@@ -72,8 +72,6 @@ npm install @capacitor-mlkit/barcode-scanning
 npx cap sync
 ```
 
-**Attention**: This plugin **only supports CocoaPods** for iOS dependency management. Swift Package Manager (SPM) is not supported for the ML Kit SDK, see [this comment](https://github.com/googlesamples/mlkit/issues/180#issuecomment-1298964099). If you need SPM support, take a look at our new [Barcode Scanner plugin](https://capawesome.io/docs/sdks/capacitor/barcode-scanner/), which uses AVFoundation and Vision instead of ML Kit on iOS.
-
 ### Android
 
 #### Permissions
@@ -106,11 +104,16 @@ This can be useful if you encounter dependency conflicts with other plugins in y
 
 #### CocoaPods
 
-Capacitor creates new iOS projects with Swift Package Manager (SPM) by default. This plugin needs CocoaPods, so add the iOS platform with CocoaPods:
+CocoaPods is the supported way to use this plugin on iOS, because Google ships ML Kit only for CocoaPods. Capacitor creates new iOS projects with Swift Package Manager (SPM) by default, so add the iOS platform with CocoaPods:
 
 ```bash
 npx cap add ios --packagemanager CocoaPods
 ```
+
+#### Swift Package Manager
+
+> [!WARNING]
+> Support for Swift Package Manager is experimental. Google ships no Swift packages for ML Kit. With Swift Package Manager this plugin loads ML Kit from [google-mlkit-swiftpm](https://github.com/d-date/google-mlkit-swiftpm), an unofficial community package. It is not from Google and not from us. Its binaries are rebuilt and changed by a third party and may stop working at any time. Use CocoaPods if you need a supported setup.
 
 #### Usage Description
 
