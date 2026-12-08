@@ -82,8 +82,6 @@ export interface BarcodeScannerPlugin {
   /**
    * Returns whether or not the camera's torch (flash) is available.
    *
-   * Only available on Android and iOS.
-   *
    * @since 7.2.0
    */
   isTorchAvailable(): Promise<IsTorchAvailableResult>;

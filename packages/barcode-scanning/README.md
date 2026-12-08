@@ -601,8 +601,6 @@ isTorchAvailable() => Promise<IsTorchAvailableResult>
 
 Returns whether or not the camera's torch (flash) is available.
 
-Only available on Android and iOS.
-
 **Returns:** <code>Promise&lt;<a href="#istorchavailableresult">IsTorchAvailableResult</a>&gt;</code>
 
 **Since:** 7.2.0

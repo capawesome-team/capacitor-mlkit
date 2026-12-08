@@ -145,7 +145,7 @@ public class SubjectSegmentation {
         );
     }
 
-    public void isSubjectSegmentationScannerModuleAvailable(IsGoogleSubjectSegmentationModuleAvailableResultCallback callback) {
+    public void isGoogleSubjectSegmentationModuleAvailable(IsGoogleSubjectSegmentationModuleAvailableResultCallback callback) {
         SubjectSegmenter segmenter = com.google.mlkit.vision.segmentation.subject.SubjectSegmentation.getClient(
             new SubjectSegmenterOptions.Builder().build()
         );
@@ -159,7 +159,7 @@ public class SubjectSegmentation {
             .addOnFailureListener(callback::error);
     }
 
-    public void installSubjectSegmentationScannerModule(InstallSubjectSegmentationScannerModuleResultCallback callback) {
+    public void installGoogleSubjectSegmentationModule(InstallSubjectSegmentationScannerModuleResultCallback callback) {
         SubjectSegmenter segmenter = com.google.mlkit.vision.segmentation.subject.SubjectSegmentation.getClient(
             new SubjectSegmenterOptions.Builder().build()
         );
