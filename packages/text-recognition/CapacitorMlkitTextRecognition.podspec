@@ -13,11 +13,11 @@ Pod::Spec.new do |s|
   s.source_files = 'ios/Plugin/**/*.{swift,h,m,c,cc,mm,cpp}'
   s.ios.deployment_target = '16.0'
   s.dependency 'Capacitor'
-  s.dependency 'GoogleMLKit/TextRecognition', '~> 8.0.0'
-  s.dependency 'GoogleMLKit/TextRecognitionChinese', '~> 8.0.0'
-  s.dependency 'GoogleMLKit/TextRecognitionDevanagari', '~> 8.0.0'
-  s.dependency 'GoogleMLKit/TextRecognitionJapanese', '~> 8.0.0'
-  s.dependency 'GoogleMLKit/TextRecognitionKorean', '~> 8.0.0'
+  s.dependency 'GoogleMLKit/TextRecognition', '~> 9.0.0'
+  s.dependency 'GoogleMLKit/TextRecognitionChinese', '~> 9.0.0'
+  s.dependency 'GoogleMLKit/TextRecognitionDevanagari', '~> 9.0.0'
+  s.dependency 'GoogleMLKit/TextRecognitionJapanese', '~> 9.0.0'
+  s.dependency 'GoogleMLKit/TextRecognitionKorean', '~> 9.0.0'
   s.swift_version = '5.1'
   s.static_framework = true
 end

@@ -16,6 +16,13 @@ This is a comprehensive list of the breaking changes introduced in the major ver
 
 This plugin now requires **Capacitor 9**. The minimum Android SDK version is **26** and the iOS deployment target is **16.0**. See the [Capacitor 9 update guide](https://capacitorjs.com/docs/updating/9-0) to update your app.
 
+### Variables
+
+- On Android, the `androidxCameraCamera2Version` variable has been updated to `1.7.0`.
+- On Android, the `androidxCameraCoreVersion` variable has been updated to `1.7.0`.
+- On Android, the `androidxCameraLifecycleVersion` variable has been updated to `1.7.0`.
+- On Android, the `androidxCameraViewVersion` variable has been updated to `1.7.0`.
+
 ### Android Gradle variables
 
 This plugin no longer reads the following variables from your app's `variables.gradle` file:

@@ -9,8 +9,8 @@ end
 
 target 'Plugin' do
   capacitor_pods
-  pod 'GoogleMLKit/PoseDetection', '8.0.0'
-  pod 'GoogleMLKit/PoseDetectionAccurate', '8.0.0'
+  pod 'GoogleMLKit/PoseDetection', '9.0.0'
+  pod 'GoogleMLKit/PoseDetectionAccurate', '9.0.0'
 end
 
 target 'PluginTests' do

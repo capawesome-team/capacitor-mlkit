@@ -9,7 +9,7 @@ end
 
 target 'Plugin' do
   capacitor_pods
-  pod 'GoogleMLKit/ObjectDetection', '8.0.0'
+  pod 'GoogleMLKit/ObjectDetection', '9.0.0'
 end
 
 target 'PluginTests' do

@@ -9,7 +9,7 @@ end
 
 target 'Plugin' do
   capacitor_pods
-  pod 'GoogleMLKit/SmartReply', '8.0.0'
+  pod 'GoogleMLKit/SmartReply', '9.0.0'
 end
 
 target 'PluginTests' do
