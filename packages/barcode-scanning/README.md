@@ -101,10 +101,10 @@ You also need to add the following meta data **in** the `application` tag in you
 
 If needed, you can define the following project variable in your app’s `variables.gradle` file to change the default version of the dependency:
 
-- `$androidxCameraCamera2Version` version of `androidx.camera:camera-camera2` (default: `1.5.2`)
-- `$androidxCameraCoreVersion` version of `androidx.camera:camera-core` (default: `1.5.2`)
-- `$androidxCameraLifecycleVersion` version of `androidx.camera:camera-lifecycle` (default: `1.5.2`)
-- `$androidxCameraViewVersion` version of `androidx.camera:camera-view` (default: `1.5.2`)
+- `$androidxCameraCamera2Version` version of `androidx.camera:camera-camera2` (default: `1.7.0`)
+- `$androidxCameraCoreVersion` version of `androidx.camera:camera-core` (default: `1.7.0`)
+- `$androidxCameraLifecycleVersion` version of `androidx.camera:camera-lifecycle` (default: `1.7.0`)
+- `$androidxCameraViewVersion` version of `androidx.camera:camera-view` (default: `1.7.0`)
 
 This can be useful if you encounter dependency conflicts with other plugins in your project.
 

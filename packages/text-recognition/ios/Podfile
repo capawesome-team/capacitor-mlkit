@@ -9,11 +9,11 @@ end
 
 target 'Plugin' do
   capacitor_pods
-  pod 'GoogleMLKit/TextRecognition', '8.0.0'
-  pod 'GoogleMLKit/TextRecognitionChinese', '8.0.0'
-  pod 'GoogleMLKit/TextRecognitionDevanagari', '8.0.0'
-  pod 'GoogleMLKit/TextRecognitionJapanese', '8.0.0'
-  pod 'GoogleMLKit/TextRecognitionKorean', '8.0.0'
+  pod 'GoogleMLKit/TextRecognition', '9.0.0'
+  pod 'GoogleMLKit/TextRecognitionChinese', '9.0.0'
+  pod 'GoogleMLKit/TextRecognitionDevanagari', '9.0.0'
+  pod 'GoogleMLKit/TextRecognitionJapanese', '9.0.0'
+  pod 'GoogleMLKit/TextRecognitionKorean', '9.0.0'
 end
 
 target 'PluginTests' do

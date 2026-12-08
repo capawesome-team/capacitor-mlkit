@@ -3,10 +3,10 @@ ext {
     androidxAppCompatVersion = rootProject.hasProperty('androidxAppCompatVersion') ? rootProject.ext.androidxAppCompatVersion : '1.8.0'
     androidxJunitVersion = rootProject.hasProperty('androidxJunitVersion') ? rootProject.ext.androidxJunitVersion : '1.3.0'
     androidxEspressoCoreVersion = rootProject.hasProperty('androidxEspressoCoreVersion') ? rootProject.ext.androidxEspressoCoreVersion : '3.7.0'
-    androidxCameraCamera2Version = rootProject.hasProperty('androidxCameraCamera2Version') ? rootProject.ext.androidxCameraCamera2Version : '1.5.2'
-    androidxCameraCoreVersion = rootProject.hasProperty('androidxCameraCoreVersion') ? rootProject.ext.androidxCameraCoreVersion : '1.5.2'
-    androidxCameraLifecycleVersion = rootProject.hasProperty('androidxCameraLifecycleVersion') ? rootProject.ext.androidxCameraLifecycleVersion : '1.5.2'
-    androidxCameraViewVersion = rootProject.hasProperty('androidxCameraViewVersion') ? rootProject.ext.androidxCameraViewVersion : '1.5.2'
+    androidxCameraCamera2Version = rootProject.hasProperty('androidxCameraCamera2Version') ? rootProject.ext.androidxCameraCamera2Version : '1.7.0'
+    androidxCameraCoreVersion = rootProject.hasProperty('androidxCameraCoreVersion') ? rootProject.ext.androidxCameraCoreVersion : '1.7.0'
+    androidxCameraLifecycleVersion = rootProject.hasProperty('androidxCameraLifecycleVersion') ? rootProject.ext.androidxCameraLifecycleVersion : '1.7.0'
+    androidxCameraViewVersion = rootProject.hasProperty('androidxCameraViewVersion') ? rootProject.ext.androidxCameraViewVersion : '1.7.0'
 }
 
 buildscript {
