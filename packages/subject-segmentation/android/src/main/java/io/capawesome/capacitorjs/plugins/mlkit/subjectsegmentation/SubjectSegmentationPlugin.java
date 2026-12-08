@@ -18,7 +18,7 @@ public class SubjectSegmentationPlugin extends Plugin {
 
     public static final String GOOGLE_SUBJECT_SEGMENTATION_MODULE_INSTALL_PROGRESS_EVENT = "googleSubjectSegmentationModuleInstallProgress";
     public static final String ERROR_GOOGLE_SUBJECT_SEGMENTATION_MODULE_NOT_AVAILABLE =
-        "The Google Subject Segmentation Module is not available. You must install it first using the installSubjectSegmentationScannerModule method.";
+        "The Google Subject Segmentation Module is not available. You must install it first using the installGoogleSubjectSegmentationModule method.";
     public static final String ERROR_GOOGLE_SUBJECT_SEGMENTATION_MODULE_ALREADY_INSTALLED =
         "The Google Subject Segmentation Module is already installed.";
     public static final String ERROR_PROCESS_IMAGE_CANCELED = "processImage canceled.";
@@ -59,7 +59,7 @@ public class SubjectSegmentationPlugin extends Plugin {
             }
             ProcessImageOptions options = new ProcessImageOptions(image, width, height, confidence);
 
-            implementation.isSubjectSegmentationScannerModuleAvailable(
+            implementation.isGoogleSubjectSegmentationModuleAvailable(
                 new IsGoogleSubjectSegmentationModuleAvailableResultCallback() {
                     @Override
                     public void success(boolean isAvailable) {
@@ -111,9 +111,9 @@ public class SubjectSegmentationPlugin extends Plugin {
     }
 
     @PluginMethod
-    public void isSubjectSegmentationScannerModuleAvailable(PluginCall call) {
+    public void isGoogleSubjectSegmentationModuleAvailable(PluginCall call) {
         try {
-            implementation.isSubjectSegmentationScannerModuleAvailable(
+            implementation.isGoogleSubjectSegmentationModuleAvailable(
                 new IsGoogleSubjectSegmentationModuleAvailableResultCallback() {
                     @Override
                     public void success(boolean isAvailable) {
@@ -138,7 +138,7 @@ public class SubjectSegmentationPlugin extends Plugin {
     @PluginMethod
     public void installGoogleSubjectSegmentationModule(PluginCall call) {
         try {
-            implementation.installSubjectSegmentationScannerModule(
+            implementation.installGoogleSubjectSegmentationModule(
                 new InstallSubjectSegmentationScannerModuleResultCallback() {
                     @Override
                     public void success() {
