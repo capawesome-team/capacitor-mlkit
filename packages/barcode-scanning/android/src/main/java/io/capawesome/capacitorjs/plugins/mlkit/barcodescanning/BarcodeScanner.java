@@ -275,6 +275,10 @@ public class BarcodeScanner implements ImageAnalysis.Analyzer {
             });
     }
 
+    public boolean isAvailable() {
+        return isCameraAvailable();
+    }
+
     public boolean isSupported() {
         return isCameraAvailable();
     }

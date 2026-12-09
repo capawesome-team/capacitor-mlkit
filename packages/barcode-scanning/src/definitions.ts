@@ -42,9 +42,22 @@ export interface BarcodeScannerPlugin {
    */
   scan(options?: ScanOptions): Promise<ScanResult>;
   /**
+   * Check whether barcode scanning is available on the device.
+   *
+   * On **Android** and **iOS**, this resolves to `true` if the device has
+   * a camera.
+   *
+   * On **Web**, this resolves to `true` if the `BarcodeDetector` API is
+   * available.
+   *
+   * @since 9.0.0
+   */
+  isAvailable(): Promise<IsAvailableResult>;
+  /**
    * Returns whether or not the barcode scanner is supported.
    *
    * @since 0.0.1
+   * @deprecated Use `isAvailable()` instead.
    */
   isSupported(): Promise<IsSupportedResult>;
   /**
@@ -321,6 +334,19 @@ export interface ScanResult {
    * @since 0.0.1
    */
   barcodes: Barcode[];
+}
+
+/**
+ * @since 9.0.0
+ */
+export interface IsAvailableResult {
+  /**
+   * Whether or not barcode scanning is available on the device.
+   *
+   * @since 9.0.0
+   * @example true
+   */
+  isAvailable: boolean;
 }
 
 /**

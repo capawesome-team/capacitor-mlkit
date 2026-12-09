@@ -19,6 +19,7 @@ public class BarcodeScannerPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "stopScan", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "readBarcodesFromImage", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "scan", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "isAvailable", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "isSupported", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "enableTorch", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "disableTorch", returnType: CAPPluginReturnPromise),
@@ -168,6 +169,12 @@ public class BarcodeScannerPlugin: CAPPlugin, CAPBridgedPlugin {
                 ])
             })
         })
+    }
+
+    @objc func isAvailable(_ call: CAPPluginCall) {
+        call.resolve([
+            "isAvailable": implementation?.isAvailable() ?? false
+        ])
     }
 
     @objc func isSupported(_ call: CAPPluginCall) {
