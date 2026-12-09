@@ -1,4 +1,4 @@
-import { CapacitorException, ExceptionCode, WebPlugin } from '@capacitor/core';
+import { WebPlugin } from '@capacitor/core';
 
 import type {
   IdentifyLanguageOptions,
@@ -15,19 +15,12 @@ export class LanguageIdentificationWeb
   public async identifyLanguage(
     _options: IdentifyLanguageOptions,
   ): Promise<IdentifyLanguageResult> {
-    throw this.createUnimplementedException();
+    throw this.unimplemented('Not implemented on web.');
   }
 
   public async identifyPossibleLanguages(
     _options: IdentifyPossibleLanguagesOptions,
   ): Promise<IdentifyPossibleLanguagesResult> {
-    throw this.createUnimplementedException();
-  }
-
-  private createUnimplementedException(): CapacitorException {
-    return new CapacitorException(
-      'This method is not implemented on web.',
-      ExceptionCode.Unimplemented,
-    );
+    throw this.unimplemented('Not implemented on web.');
   }
 }

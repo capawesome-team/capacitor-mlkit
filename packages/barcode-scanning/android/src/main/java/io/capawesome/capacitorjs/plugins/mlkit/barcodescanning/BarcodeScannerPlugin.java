@@ -24,6 +24,7 @@ import com.getcapacitor.annotation.CapacitorPlugin;
 import com.getcapacitor.annotation.Permission;
 import com.getcapacitor.annotation.PermissionCallback;
 import com.google.mlkit.vision.barcode.common.Barcode;
+import io.capawesome.capacitorjs.plugins.mlkit.barcodescanning.classes.CustomException;
 import io.capawesome.capacitorjs.plugins.mlkit.barcodescanning.classes.options.SetZoomRatioOptions;
 import io.capawesome.capacitorjs.plugins.mlkit.barcodescanning.classes.results.GetMaxZoomRatioResult;
 import io.capawesome.capacitorjs.plugins.mlkit.barcodescanning.classes.results.GetMinZoomRatioResult;
@@ -83,6 +84,11 @@ public class BarcodeScannerPlugin extends Plugin {
             scanSettings.lensFacing = lensFacing;
             scanSettings.resolution = BarcodeScannerHelper.convertIntegerToResolution(call.getInt("resolution", 1));
 
+            if (!implementation.isCameraAvailable(lensFacing)) {
+                rejectCallAsUnavailable(call);
+                return;
+            }
+
             boolean granted = implementation.requestCameraPermissionIfNotDetermined(call);
             if (!granted) {
                 return;
@@ -114,6 +120,10 @@ public class BarcodeScannerPlugin extends Plugin {
     @PluginMethod
     public void stopScan(PluginCall call) {
         try {
+            if (!implementation.isCameraAvailable()) {
+                rejectCallAsUnavailable(call);
+                return;
+            }
             getActivity().runOnUiThread(() -> {
                 implementation.stopScan();
                 call.resolve();
@@ -180,21 +190,13 @@ public class BarcodeScannerPlugin extends Plugin {
             scanSettings.formats = formats;
             scanSettings.autoZoom = autoZoom;
 
-            implementation.isGoogleBarcodeScannerModuleAvailable(
-                new IsGoogleBarodeScannerModuleAvailableResultCallback() {
-                    @Override
-                    public void success(boolean isAvailable) {
-                        if (isAvailable) {
-                            implementation.scan(scanSettings, call);
-                        } else {
-                            call.reject(ERROR_GOOGLE_BARCODE_SCANNER_MODULE_NOT_AVAILABLE);
-                        }
-                    }
-
+            implementation.scan(
+                scanSettings,
+                call,
+                new ScanResultCallback() {
                     @Override
                     public void error(Exception exception) {
-                        Logger.error(TAG, exception.getMessage(), exception);
-                        call.reject(exception.getMessage());
+                        rejectCall(call, exception);
                     }
                 }
             );
@@ -219,6 +221,18 @@ public class BarcodeScannerPlugin extends Plugin {
     @PluginMethod
     public void enableTorch(PluginCall call) {
         try {
+            if (!implementation.isCameraAvailable()) {
+                rejectCallAsUnavailable(call);
+                return;
+            }
+            if (!implementation.isCameraActive()) {
+                call.reject(ERROR_NO_ACTIVE_SCAN_SESSION);
+                return;
+            }
+            if (!implementation.isTorchAvailable()) {
+                rejectCallAsUnavailable(call);
+                return;
+            }
             implementation.enableTorch();
             call.resolve();
         } catch (Exception exception) {
@@ -230,6 +244,14 @@ public class BarcodeScannerPlugin extends Plugin {
     @PluginMethod
     public void disableTorch(PluginCall call) {
         try {
+            if (!implementation.isCameraAvailable()) {
+                rejectCallAsUnavailable(call);
+                return;
+            }
+            if (implementation.isCameraActive() && !implementation.isTorchAvailable()) {
+                rejectCallAsUnavailable(call);
+                return;
+            }
             implementation.disableTorch();
             call.resolve();
         } catch (Exception exception) {
@@ -241,6 +263,18 @@ public class BarcodeScannerPlugin extends Plugin {
     @PluginMethod
     public void toggleTorch(PluginCall call) {
         try {
+            if (!implementation.isCameraAvailable()) {
+                rejectCallAsUnavailable(call);
+                return;
+            }
+            if (!implementation.isCameraActive()) {
+                call.reject(ERROR_NO_ACTIVE_SCAN_SESSION);
+                return;
+            }
+            if (!implementation.isTorchAvailable()) {
+                rejectCallAsUnavailable(call);
+                return;
+            }
             implementation.toggleTorch();
             call.resolve();
         } catch (Exception exception) {
@@ -252,6 +286,14 @@ public class BarcodeScannerPlugin extends Plugin {
     @PluginMethod
     public void isTorchEnabled(PluginCall call) {
         try {
+            if (!implementation.isCameraAvailable()) {
+                rejectCallAsUnavailable(call);
+                return;
+            }
+            if (implementation.isCameraActive() && !implementation.isTorchAvailable()) {
+                rejectCallAsUnavailable(call);
+                return;
+            }
             JSObject result = new JSObject();
             result.put("enabled", implementation.isTorchEnabled());
             call.resolve(result);
@@ -276,9 +318,17 @@ public class BarcodeScannerPlugin extends Plugin {
     @PluginMethod
     public void setZoomRatio(PluginCall call) {
         try {
+            if (!implementation.isCameraAvailable()) {
+                rejectCallAsUnavailable(call);
+                return;
+            }
             Float zoomRatio = call.getFloat("zoomRatio");
             if (zoomRatio == null) {
                 call.reject(ERROR_ZOOM_RATIO_MISSING);
+                return;
+            }
+            if (!implementation.isCameraActive()) {
+                call.reject(ERROR_NO_ACTIVE_SCAN_SESSION);
                 return;
             }
 
@@ -294,6 +344,10 @@ public class BarcodeScannerPlugin extends Plugin {
     @PluginMethod
     public void getZoomRatio(PluginCall call) {
         try {
+            if (!implementation.isCameraAvailable()) {
+                rejectCallAsUnavailable(call);
+                return;
+            }
             boolean isCameraActive = implementation.isCameraActive();
             if (!isCameraActive) {
                 call.reject(ERROR_NO_ACTIVE_SCAN_SESSION);
@@ -311,6 +365,10 @@ public class BarcodeScannerPlugin extends Plugin {
     @PluginMethod
     public void getMinZoomRatio(PluginCall call) {
         try {
+            if (!implementation.isCameraAvailable()) {
+                rejectCallAsUnavailable(call);
+                return;
+            }
             boolean isCameraActive = implementation.isCameraActive();
             if (!isCameraActive) {
                 call.reject(ERROR_NO_ACTIVE_SCAN_SESSION);
@@ -328,6 +386,10 @@ public class BarcodeScannerPlugin extends Plugin {
     @PluginMethod
     public void getMaxZoomRatio(PluginCall call) {
         try {
+            if (!implementation.isCameraAvailable()) {
+                rejectCallAsUnavailable(call);
+                return;
+            }
             boolean isCameraActive = implementation.isCameraActive();
             if (!isCameraActive) {
                 call.reject(ERROR_NO_ACTIVE_SCAN_SESSION);
@@ -347,8 +409,7 @@ public class BarcodeScannerPlugin extends Plugin {
         try {
             implementation.openSettings(call);
         } catch (Exception exception) {
-            Logger.error(TAG, exception.getMessage(), exception);
-            call.reject(exception.getMessage());
+            rejectCall(call, exception);
         }
     }
 
@@ -389,8 +450,7 @@ public class BarcodeScannerPlugin extends Plugin {
 
                     @Override
                     public void error(Exception exception) {
-                        Logger.error(TAG, exception.getMessage(), exception);
-                        call.reject(exception.getMessage());
+                        rejectCall(call, exception);
                     }
                 }
             );
@@ -402,13 +462,35 @@ public class BarcodeScannerPlugin extends Plugin {
 
     @Override
     @PluginMethod
+    public void checkPermissions(PluginCall call) {
+        try {
+            if (!implementation.isCameraAvailable()) {
+                rejectCallAsUnavailable(call);
+                return;
+            }
+            super.checkPermissions(call);
+        } catch (Exception exception) {
+            rejectCall(call, exception);
+        }
+    }
+
+    @Override
+    @PluginMethod
     public void requestPermissions(PluginCall call) {
-        // Check if the permission is already declared in manifest.
-        if (isPermissionDeclared(CAMERA)) {
-            // Prompt the user for permission.
-            super.requestPermissions(call);
-        } else {
-            checkPermissions(call);
+        try {
+            if (!implementation.isCameraAvailable()) {
+                rejectCallAsUnavailable(call);
+                return;
+            }
+            // Check if the permission is already declared in manifest.
+            if (isPermissionDeclared(CAMERA)) {
+                // Prompt the user for permission.
+                super.requestPermissions(call);
+            } else {
+                checkPermissions(call);
+            }
+        } catch (Exception exception) {
+            rejectCall(call, exception);
         }
     }
 
@@ -526,5 +608,18 @@ public class BarcodeScannerPlugin extends Plugin {
         getActivity().getWindowManager().getDefaultDisplay().getMetrics(displayMetrics);
         Point displaySize = new Point(displayMetrics.widthPixels, displayMetrics.heightPixels);
         return displaySize;
+    }
+
+    private void rejectCall(@NonNull PluginCall call, @NonNull Exception exception) {
+        Logger.error(TAG, exception.getMessage(), exception);
+        if (exception instanceof CustomException) {
+            call.reject(exception.getMessage(), ((CustomException) exception).getCode());
+        } else {
+            call.reject(exception.getMessage());
+        }
+    }
+
+    private void rejectCallAsUnavailable(@NonNull PluginCall call) {
+        call.unavailable("This method is not available on this device.");
     }
 }

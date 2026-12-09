@@ -40,6 +40,7 @@ public class BarcodeScannerPlugin: CAPPlugin, CAPBridgedPlugin {
     public let errorFileNotExist = "File does not exist."
     public let errorInvalidImage = "The file is no valid image."
     public let errorNoCaptureDeviceAvailable = "No capture device available."
+    public let errorNoActiveScanSession = "There is no active scan session."
     public let errorCannotAddCaptureInput = "Cannot add input to capture session."
     public let errorCannotAddCaptureOutput = "Cannot add output to capture session."
     public let errorScanCanceled = "scan canceled."
@@ -71,6 +72,11 @@ public class BarcodeScannerPlugin: CAPPlugin, CAPBridgedPlugin {
         settings.resolution = resolution
         settings.enableMultitaskingCameraAccess = enableMultitaskingCameraAccess
 
+        guard implementation?.isCameraAvailable(lensFacing: lensFacing) == true else {
+            rejectCallAsUnavailable(call)
+            return
+        }
+
         self.implementation?.requestCameraPermissionIfNotDetermined(completion: { error in
             if let error = error {
                 call.reject(error.localizedDescription)
@@ -87,6 +93,10 @@ public class BarcodeScannerPlugin: CAPPlugin, CAPBridgedPlugin {
     }
 
     @objc func stopScan(_ call: CAPPluginCall) {
+        guard implementation?.isCameraAvailable() == true else {
+            rejectCallAsUnavailable(call)
+            return
+        }
         implementation?.stopScan()
         call.resolve()
     }
@@ -134,6 +144,11 @@ public class BarcodeScannerPlugin: CAPPlugin, CAPBridgedPlugin {
         settings.lensFacing = lensFacing
         settings.enableMultitaskingCameraAccess = enableMultitaskingCameraAccess
 
+        guard implementation?.isCameraAvailable(lensFacing: lensFacing) == true else {
+            rejectCallAsUnavailable(call)
+            return
+        }
+
         self.implementation?.requestCameraPermissionIfNotDetermined(completion: { error in
             if let error = error {
                 call.reject(error.localizedDescription)
@@ -162,21 +177,61 @@ public class BarcodeScannerPlugin: CAPPlugin, CAPBridgedPlugin {
     }
 
     @objc func enableTorch(_ call: CAPPluginCall) {
+        guard implementation?.isCameraAvailable() == true else {
+            rejectCallAsUnavailable(call)
+            return
+        }
+        guard implementation?.isCameraActive() == true else {
+            call.reject(errorNoActiveScanSession)
+            return
+        }
+        guard implementation?.isTorchAvailable() == true else {
+            rejectCallAsUnavailable(call)
+            return
+        }
         implementation?.enableTorch()
         call.resolve()
     }
 
     @objc func disableTorch(_ call: CAPPluginCall) {
+        guard implementation?.isCameraAvailable() == true else {
+            rejectCallAsUnavailable(call)
+            return
+        }
+        if implementation?.isCameraActive() == true && implementation?.isTorchAvailable() != true {
+            rejectCallAsUnavailable(call)
+            return
+        }
         implementation?.disableTorch()
         call.resolve()
     }
 
     @objc func toggleTorch(_ call: CAPPluginCall) {
+        guard implementation?.isCameraAvailable() == true else {
+            rejectCallAsUnavailable(call)
+            return
+        }
+        guard implementation?.isCameraActive() == true else {
+            call.reject(errorNoActiveScanSession)
+            return
+        }
+        guard implementation?.isTorchAvailable() == true else {
+            rejectCallAsUnavailable(call)
+            return
+        }
         implementation?.toggleTorch()
         call.resolve()
     }
 
     @objc func isTorchEnabled(_ call: CAPPluginCall) {
+        guard implementation?.isCameraAvailable() == true else {
+            rejectCallAsUnavailable(call)
+            return
+        }
+        if implementation?.isCameraActive() == true && implementation?.isTorchAvailable() != true {
+            rejectCallAsUnavailable(call)
+            return
+        }
         call.resolve([
             "enabled": implementation?.isTorchEnabled() ?? false
         ])
@@ -189,8 +244,16 @@ public class BarcodeScannerPlugin: CAPPlugin, CAPBridgedPlugin {
     }
 
     @objc func setZoomRatio(_ call: CAPPluginCall) {
+        guard implementation?.isCameraAvailable() == true else {
+            rejectCallAsUnavailable(call)
+            return
+        }
         guard let zoomRatio = call.getFloat("zoomRatio") else {
             call.reject(errorZoomRatioMissing)
+            return
+        }
+        guard implementation?.isCameraActive() == true else {
+            call.reject(errorNoActiveScanSession)
             return
         }
 
@@ -206,8 +269,12 @@ public class BarcodeScannerPlugin: CAPPlugin, CAPBridgedPlugin {
     }
 
     @objc func getZoomRatio(_ call: CAPPluginCall) {
+        guard implementation?.isCameraAvailable() == true else {
+            rejectCallAsUnavailable(call)
+            return
+        }
         guard let result = implementation?.getZoomRatio() else {
-            call.reject(errorNoCaptureDeviceAvailable)
+            call.reject(errorNoActiveScanSession)
             return
         }
         if let result = result.toJSObject() as? JSObject {
@@ -216,8 +283,12 @@ public class BarcodeScannerPlugin: CAPPlugin, CAPBridgedPlugin {
     }
 
     @objc func getMinZoomRatio(_ call: CAPPluginCall) {
+        guard implementation?.isCameraAvailable() == true else {
+            rejectCallAsUnavailable(call)
+            return
+        }
         guard let result = implementation?.getMinZoomRatio() else {
-            call.reject(errorNoCaptureDeviceAvailable)
+            call.reject(errorNoActiveScanSession)
             return
         }
         if let result = result.toJSObject() as? JSObject {
@@ -226,8 +297,12 @@ public class BarcodeScannerPlugin: CAPPlugin, CAPBridgedPlugin {
     }
 
     @objc func getMaxZoomRatio(_ call: CAPPluginCall) {
+        guard implementation?.isCameraAvailable() == true else {
+            rejectCallAsUnavailable(call)
+            return
+        }
         guard let result = implementation?.getMaxZoomRatio() else {
-            call.reject(errorNoCaptureDeviceAvailable)
+            call.reject(errorNoActiveScanSession)
             return
         }
         if let result = result.toJSObject() as? JSObject {
@@ -254,12 +329,20 @@ public class BarcodeScannerPlugin: CAPPlugin, CAPBridgedPlugin {
     }
 
     @objc override public func checkPermissions(_ call: CAPPluginCall) {
+        guard implementation?.isCameraAvailable() == true else {
+            rejectCallAsUnavailable(call)
+            return
+        }
         call.resolve([
             "camera": AVCaptureDevice.authorizationStatus(for: .video).authorizationState
         ])
     }
 
     @objc override public func requestPermissions(_ call: CAPPluginCall) {
+        guard implementation?.isCameraAvailable() == true else {
+            rejectCallAsUnavailable(call)
+            return
+        }
         AVCaptureDevice.requestAccess(for: .video) { _ in
             self.checkPermissions(call)
         }

@@ -51,6 +51,24 @@ dependencies {
 
 An app that uses Swift Package Manager (SPM) for its iOS project now includes this plugin on iOS. Before, the Capacitor CLI left the plugin out of such an app. Support for SPM is experimental. See the installation section of the README for what this means for your app.
 
+### Error codes
+
+More methods now reject with the error code `UNAVAILABLE` if the device cannot do the job:
+
+- On Android and iOS, `startScan(...)`, `stopScan()`, `enableTorch()`, `disableTorch()`, `toggleTorch()`, `isTorchEnabled()`, `setZoomRatio(...)`, `getZoomRatio()`, `getMinZoomRatio()` and `getMaxZoomRatio()` reject on a device without a camera.
+- On Android and iOS, `checkPermissions()` and `requestPermissions()` reject on a device without a camera, for example the iOS Simulator. Before, they resolved with a permission state.
+- On Android and iOS, `startScan(...)` rejects if the device has no camera with the requested lens facing. On iOS, `scan(...)` does the same. Both no longer ask for the camera permission on such a device.
+- On Android and iOS, `enableTorch()`, `disableTorch()`, `toggleTorch()` and `isTorchEnabled()` reject during a scan if the camera has no torch. Before, the first three resolved without doing anything. `isTorchEnabled()` resolved with `enabled: false` on iOS and with a value that did not match the torch on Android.
+- On Android, `scan(...)` and `installGoogleBarcodeScannerModule()` reject if Google Play services is missing, too old or turned off on the device. In this case, `isGoogleBarcodeScannerModuleAvailable()` now resolves with `available: false`. Before, all three rejected with the error message of Google Play services and no code.
+- On Android, `openSettings()` rejects if the device has no settings screen for apps.
+- On Web, `startScan(...)` rejects if the browser has no `getUserMedia()` or finds no camera.
+
+On Android, `isTorchAvailable()` now checks the camera of the active scan, as on iOS. Without an active scan, it resolves with `available: false`. Before, it told whether the device has a flash at all. Call it after `startScan(...)` has resolved.
+
+Without an active scan, `enableTorch()`, `toggleTorch()` and `setZoomRatio(...)` now reject with the message "There is no active scan session." Before, they resolved without doing anything. On iOS, `getZoomRatio()`, `getMinZoomRatio()` and `getMaxZoomRatio()` now use the same message.
+
+If your app handles these cases, check for the `UNAVAILABLE` error code.
+
 ## Version 8.x.x
 
 ### Capacitor 8

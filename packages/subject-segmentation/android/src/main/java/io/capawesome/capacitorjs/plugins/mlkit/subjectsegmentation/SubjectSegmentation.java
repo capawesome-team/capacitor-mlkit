@@ -10,6 +10,9 @@ import android.graphics.PorterDuffXfermode;
 import android.net.Uri;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import com.google.android.gms.common.ConnectionResult;
+import com.google.android.gms.common.api.ApiException;
+import com.google.android.gms.common.api.UnsupportedApiCallException;
 import com.google.android.gms.common.moduleinstall.InstallStatusListener;
 import com.google.android.gms.common.moduleinstall.ModuleInstall;
 import com.google.android.gms.common.moduleinstall.ModuleInstallClient;
@@ -19,6 +22,7 @@ import com.google.mlkit.vision.common.InputImage;
 import com.google.mlkit.vision.segmentation.subject.Subject;
 import com.google.mlkit.vision.segmentation.subject.SubjectSegmenter;
 import com.google.mlkit.vision.segmentation.subject.SubjectSegmenterOptions;
+import io.capawesome.capacitorjs.plugins.mlkit.subjectsegmentation.classes.CustomExceptions;
 import io.capawesome.capacitorjs.plugins.mlkit.subjectsegmentation.classes.ProcessImageOptions;
 import io.capawesome.capacitorjs.plugins.mlkit.subjectsegmentation.classes.ProcessImageResult;
 import java.io.File;
@@ -52,6 +56,109 @@ public class SubjectSegmentation {
     }
 
     public void processImage(ProcessImageOptions options, ProcessImageResultCallback callback) {
+        SubjectSegmenter segmenter = com.google.mlkit.vision.segmentation.subject.SubjectSegmentation.getClient(
+            new SubjectSegmenterOptions.Builder().build()
+        );
+        ModuleInstallClient moduleInstallClient = ModuleInstall.getClient(plugin.getContext());
+        moduleInstallClient
+            .areModulesAvailable(segmenter)
+            .addOnSuccessListener(response -> {
+                if (!response.areModulesAvailable()) {
+                    callback.error(new Exception(SubjectSegmentationPlugin.ERROR_GOOGLE_SUBJECT_SEGMENTATION_MODULE_NOT_AVAILABLE));
+                    return;
+                }
+                segmentImage(options, callback);
+            })
+            .addOnFailureListener(exception -> {
+                if (isGooglePlayServicesUnavailable(exception)) {
+                    callback.error(CustomExceptions.UNAVAILABLE);
+                    return;
+                }
+                callback.error(exception);
+            });
+    }
+
+    public void isGoogleSubjectSegmentationModuleAvailable(IsGoogleSubjectSegmentationModuleAvailableResultCallback callback) {
+        SubjectSegmenter segmenter = com.google.mlkit.vision.segmentation.subject.SubjectSegmentation.getClient(
+            new SubjectSegmenterOptions.Builder().build()
+        );
+        ModuleInstallClient moduleInstallClient = ModuleInstall.getClient(plugin.getContext());
+        moduleInstallClient
+            .areModulesAvailable(segmenter)
+            .addOnSuccessListener(response -> {
+                boolean isAvailable = response.areModulesAvailable();
+                callback.success(isAvailable);
+            })
+            .addOnFailureListener(exception -> {
+                if (isGooglePlayServicesUnavailable(exception)) {
+                    callback.success(false);
+                    return;
+                }
+                callback.error(exception);
+            });
+    }
+
+    public void installGoogleSubjectSegmentationModule(InstallSubjectSegmentationScannerModuleResultCallback callback) {
+        SubjectSegmenter segmenter = com.google.mlkit.vision.segmentation.subject.SubjectSegmentation.getClient(
+            new SubjectSegmenterOptions.Builder().build()
+        );
+        InstallStatusListener listener = new ModuleInstallProgressListener(this);
+        ModuleInstallRequest moduleInstallRequest = ModuleInstallRequest.newBuilder().addApi(segmenter).setListener(listener).build();
+        ModuleInstallClient moduleInstallClient = ModuleInstall.getClient(plugin.getContext());
+        moduleInstallClient
+            .installModules(moduleInstallRequest)
+            .addOnSuccessListener(moduleInstallResponse -> {
+                if (moduleInstallResponse.areModulesAlreadyInstalled()) {
+                    callback.error(new Exception(SubjectSegmentationPlugin.ERROR_GOOGLE_SUBJECT_SEGMENTATION_MODULE_ALREADY_INSTALLED));
+                } else {
+                    callback.success();
+                }
+            })
+            .addOnFailureListener(exception -> {
+                if (isGooglePlayServicesUnavailable(exception)) {
+                    callback.error(CustomExceptions.UNAVAILABLE);
+                    return;
+                }
+                callback.error(exception);
+            });
+    }
+
+    public void handleGoogleSubjectSegmentationScannerModuleInstallProgress(
+        @ModuleInstallStatusUpdate.InstallState int state,
+        @Nullable Integer progress
+    ) {
+        plugin.notifyGoogleSubjectSegmentationScannerModuleInstallProgressListener(state, progress);
+        boolean isTerminateState = ModuleInstallProgressListener.isTerminateState(state);
+        if (isTerminateState && moduleInstallProgressListener != null) {
+            ModuleInstallClient moduleInstallClient = ModuleInstall.getClient(plugin.getContext());
+            moduleInstallClient.unregisterListener(moduleInstallProgressListener);
+            moduleInstallProgressListener = null;
+        }
+    }
+
+    private static boolean isGooglePlayServicesUnavailable(@NonNull Exception exception) {
+        if (exception instanceof UnsupportedApiCallException) {
+            return true;
+        }
+        if (!(exception instanceof ApiException)) {
+            return false;
+        }
+        ConnectionResult connectionResult = ((ApiException) exception).getStatus().getConnectionResult();
+        if (connectionResult == null) {
+            return false;
+        }
+        switch (connectionResult.getErrorCode()) {
+            case ConnectionResult.SERVICE_MISSING:
+            case ConnectionResult.SERVICE_VERSION_UPDATE_REQUIRED:
+            case ConnectionResult.SERVICE_DISABLED:
+            case ConnectionResult.SERVICE_INVALID:
+                return true;
+            default:
+                return false;
+        }
+    }
+
+    private void segmentImage(ProcessImageOptions options, ProcessImageResultCallback callback) {
         InputImage inputImage = options.getInputImage();
         Float threshold = options.getConfidence();
         SubjectSegmenterOptions.SubjectResultOptions subjectResultOptions = new SubjectSegmenterOptions.SubjectResultOptions.Builder()
@@ -143,51 +250,5 @@ public class SubjectSegmentation {
                     callback.error(exception);
                 })
         );
-    }
-
-    public void isGoogleSubjectSegmentationModuleAvailable(IsGoogleSubjectSegmentationModuleAvailableResultCallback callback) {
-        SubjectSegmenter segmenter = com.google.mlkit.vision.segmentation.subject.SubjectSegmentation.getClient(
-            new SubjectSegmenterOptions.Builder().build()
-        );
-        ModuleInstallClient moduleInstallClient = ModuleInstall.getClient(plugin.getContext());
-        moduleInstallClient
-            .areModulesAvailable(segmenter)
-            .addOnSuccessListener(response -> {
-                boolean isAvailable = response.areModulesAvailable();
-                callback.success(isAvailable);
-            })
-            .addOnFailureListener(callback::error);
-    }
-
-    public void installGoogleSubjectSegmentationModule(InstallSubjectSegmentationScannerModuleResultCallback callback) {
-        SubjectSegmenter segmenter = com.google.mlkit.vision.segmentation.subject.SubjectSegmentation.getClient(
-            new SubjectSegmenterOptions.Builder().build()
-        );
-        InstallStatusListener listener = new ModuleInstallProgressListener(this);
-        ModuleInstallRequest moduleInstallRequest = ModuleInstallRequest.newBuilder().addApi(segmenter).setListener(listener).build();
-        ModuleInstallClient moduleInstallClient = ModuleInstall.getClient(plugin.getContext());
-        moduleInstallClient
-            .installModules(moduleInstallRequest)
-            .addOnSuccessListener(moduleInstallResponse -> {
-                if (moduleInstallResponse.areModulesAlreadyInstalled()) {
-                    callback.error(new Exception(SubjectSegmentationPlugin.ERROR_GOOGLE_SUBJECT_SEGMENTATION_MODULE_ALREADY_INSTALLED));
-                } else {
-                    callback.success();
-                }
-            })
-            .addOnFailureListener(callback::error);
-    }
-
-    public void handleGoogleSubjectSegmentationScannerModuleInstallProgress(
-        @ModuleInstallStatusUpdate.InstallState int state,
-        @Nullable Integer progress
-    ) {
-        plugin.notifyGoogleSubjectSegmentationScannerModuleInstallProgressListener(state, progress);
-        boolean isTerminateState = ModuleInstallProgressListener.isTerminateState(state);
-        if (isTerminateState && moduleInstallProgressListener != null) {
-            ModuleInstallClient moduleInstallClient = ModuleInstall.getClient(plugin.getContext());
-            moduleInstallClient.unregisterListener(moduleInstallProgressListener);
-            moduleInstallProgressListener = null;
-        }
     }
 }

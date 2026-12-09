@@ -12,6 +12,7 @@ import com.google.mlkit.genai.proofreading.Proofreading;
 import com.google.mlkit.genai.proofreading.ProofreadingRequest;
 import com.google.mlkit.genai.proofreading.ProofreadingResult;
 import com.google.mlkit.genai.proofreading.ProofreadingSuggestion;
+import io.capawesome.capacitorjs.plugins.mlkit.genaiproofreading.classes.CustomExceptions;
 import io.capawesome.capacitorjs.plugins.mlkit.genaiproofreading.classes.events.DownloadProgressEvent;
 import io.capawesome.capacitorjs.plugins.mlkit.genaiproofreading.classes.events.InferenceProgressEvent;
 import io.capawesome.capacitorjs.plugins.mlkit.genaiproofreading.classes.options.FeatureOptions;
@@ -63,6 +64,10 @@ public class GenAiProofreading {
         future.addListener(() -> {
             try {
                 int featureStatus = future.get();
+                if (featureStatus == FeatureStatus.UNAVAILABLE) {
+                    callback.error(CustomExceptions.UNAVAILABLE);
+                    return;
+                }
                 if (featureStatus == FeatureStatus.AVAILABLE) {
                     callback.success();
                     return;
@@ -101,17 +106,28 @@ public class GenAiProofreading {
     public void proofread(@NonNull ProofreadOptions options, @NonNull NonEmptyResultCallback<ProofreadResult> callback) {
         Proofreader proofreader = getProofreader(options);
         ProofreadingRequest request = ProofreadingRequest.builder(options.getText()).build();
-        ListenableFuture<ProofreadingResult> future = proofreader.runInference(request, additionalText ->
-            plugin.notifyInferenceProgressListeners(new InferenceProgressEvent(additionalText))
-        );
-        future.addListener(() -> {
+        ListenableFuture<Integer> featureStatusFuture = proofreader.checkFeatureStatus();
+        featureStatusFuture.addListener(() -> {
             try {
-                ProofreadingResult result = future.get();
-                List<String> results = new ArrayList<>();
-                for (ProofreadingSuggestion suggestion : result.getResults()) {
-                    results.add(suggestion.getText());
+                if (featureStatusFuture.get() == FeatureStatus.UNAVAILABLE) {
+                    callback.error(CustomExceptions.UNAVAILABLE);
+                    return;
                 }
-                callback.success(new ProofreadResult(results));
+                ListenableFuture<ProofreadingResult> future = proofreader.runInference(request, additionalText ->
+                    plugin.notifyInferenceProgressListeners(new InferenceProgressEvent(additionalText))
+                );
+                future.addListener(() -> {
+                    try {
+                        ProofreadingResult result = future.get();
+                        List<String> results = new ArrayList<>();
+                        for (ProofreadingSuggestion suggestion : result.getResults()) {
+                            results.add(suggestion.getText());
+                        }
+                        callback.success(new ProofreadResult(results));
+                    } catch (Exception exception) {
+                        callback.error(unwrapException(exception));
+                    }
+                }, executor);
             } catch (Exception exception) {
                 callback.error(unwrapException(exception));
             }

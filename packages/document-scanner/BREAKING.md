@@ -43,6 +43,10 @@ dependencies {
 }
 ```
 
+### Error codes
+
+On Android, `scanDocument(...)` now rejects with the error code `UNAVAILABLE` if the device has less than 1.7 GB of RAM. `installGoogleDocumentScannerModule()` rejects with `UNAVAILABLE` if Google Play services is missing, too old or turned off on the device. In this case, `isGoogleDocumentScannerModuleAvailable()` now resolves with `available: false`. Before, these methods rejected with the error message of Google Play services or ML Kit and no code. If your app handles these cases, check for the `UNAVAILABLE` error code.
+
 ## Version 8.x.x
 
 ### Capacitor 8

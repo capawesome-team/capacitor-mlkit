@@ -134,6 +134,11 @@ public class BarcodeScannerHelper {
         return formats
     }
 
+    public static func getCaptureDevice(lensFacing: AVCaptureDevice.Position) -> AVCaptureDevice? {
+        return AVCaptureDevice.default(.builtInTripleCamera, for: AVMediaType.video, position: lensFacing)
+            ?? AVCaptureDevice.default(.builtInWideAngleCamera, for: AVMediaType.video, position: lensFacing)
+    }
+
     private static func convertStringToBarcodeScannerFormat(_ value: String) -> BarcodeFormat? {
         switch value {
         case "AZTEC":

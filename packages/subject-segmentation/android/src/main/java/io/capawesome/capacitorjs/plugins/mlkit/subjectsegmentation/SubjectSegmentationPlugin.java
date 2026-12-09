@@ -1,5 +1,6 @@
 package io.capawesome.capacitorjs.plugins.mlkit.subjectsegmentation;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Logger;
@@ -8,6 +9,7 @@ import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
 import com.google.mlkit.vision.common.InputImage;
+import io.capawesome.capacitorjs.plugins.mlkit.subjectsegmentation.classes.CustomException;
 import io.capawesome.capacitorjs.plugins.mlkit.subjectsegmentation.classes.ProcessImageOptions;
 import io.capawesome.capacitorjs.plugins.mlkit.subjectsegmentation.classes.ProcessImageResult;
 
@@ -59,47 +61,28 @@ public class SubjectSegmentationPlugin extends Plugin {
             }
             ProcessImageOptions options = new ProcessImageOptions(image, width, height, confidence);
 
-            implementation.isGoogleSubjectSegmentationModuleAvailable(
-                new IsGoogleSubjectSegmentationModuleAvailableResultCallback() {
+            implementation.processImage(
+                options,
+                new ProcessImageResultCallback() {
                     @Override
-                    public void success(boolean isAvailable) {
-                        if (isAvailable) {
-                            implementation.processImage(
-                                options,
-                                new ProcessImageResultCallback() {
-                                    @Override
-                                    public void success(ProcessImageResult result) {
-                                        try {
-                                            call.resolve(result.toJSObject());
-                                        } catch (Exception exception) {
-                                            String message = exception.getMessage();
-                                            Logger.error(TAG, message, exception);
-                                            call.reject(message);
-                                        }
-                                    }
-
-                                    @Override
-                                    public void cancel() {
-                                        call.reject(ERROR_PROCESS_IMAGE_CANCELED);
-                                    }
-
-                                    @Override
-                                    public void error(Exception exception) {
-                                        String message = exception.getMessage();
-                                        Logger.error(TAG, message, exception);
-                                        call.reject(message);
-                                    }
-                                }
-                            );
-                        } else {
-                            call.reject(ERROR_GOOGLE_SUBJECT_SEGMENTATION_MODULE_NOT_AVAILABLE);
+                    public void success(ProcessImageResult result) {
+                        try {
+                            call.resolve(result.toJSObject());
+                        } catch (Exception exception) {
+                            String message = exception.getMessage();
+                            Logger.error(TAG, message, exception);
+                            call.reject(message);
                         }
                     }
 
                     @Override
+                    public void cancel() {
+                        call.reject(ERROR_PROCESS_IMAGE_CANCELED);
+                    }
+
+                    @Override
                     public void error(Exception exception) {
-                        Logger.error(TAG, exception.getMessage(), exception);
-                        call.reject(exception.getMessage());
+                        rejectCall(call, exception);
                     }
                 }
             );
@@ -147,8 +130,7 @@ public class SubjectSegmentationPlugin extends Plugin {
 
                     @Override
                     public void error(Exception exception) {
-                        Logger.error(TAG, exception.getMessage(), exception);
-                        call.reject(exception.getMessage());
+                        rejectCall(call, exception);
                     }
                 }
             );
@@ -169,6 +151,15 @@ public class SubjectSegmentationPlugin extends Plugin {
             notifyListeners(GOOGLE_SUBJECT_SEGMENTATION_MODULE_INSTALL_PROGRESS_EVENT, result);
         } catch (Exception exception) {
             Logger.error(TAG, exception.getMessage(), exception);
+        }
+    }
+
+    private void rejectCall(@NonNull PluginCall call, @NonNull Exception exception) {
+        Logger.error(TAG, exception.getMessage(), exception);
+        if (exception instanceof CustomException) {
+            call.reject(exception.getMessage(), ((CustomException) exception).getCode());
+        } else {
+            call.reject(exception.getMessage());
         }
     }
 }

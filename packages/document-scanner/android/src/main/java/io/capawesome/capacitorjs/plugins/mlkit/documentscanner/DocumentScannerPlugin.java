@@ -3,6 +3,7 @@ package io.capawesome.capacitorjs.plugins.mlkit.documentscanner;
 import android.app.Activity;
 import android.content.Intent;
 import androidx.activity.result.ActivityResult;
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Logger;
@@ -12,6 +13,7 @@ import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.ActivityCallback;
 import com.getcapacitor.annotation.CapacitorPlugin;
 import com.google.mlkit.vision.documentscanner.GmsDocumentScanningResult;
+import io.capawesome.capacitorjs.plugins.mlkit.documentscanner.classes.CustomException;
 import java.util.ArrayList;
 import java.util.List;
 import org.json.JSONArray;
@@ -41,7 +43,15 @@ public class DocumentScannerPlugin extends Plugin {
 
     @PluginMethod
     public void scanDocument(PluginCall call) {
-        implementation.startScan(call);
+        implementation.startScan(
+            call,
+            new StartScanResultCallback() {
+                @Override
+                public void error(Exception exception) {
+                    rejectCall(call, exception);
+                }
+            }
+        );
     }
 
     @ActivityCallback
@@ -122,8 +132,7 @@ public class DocumentScannerPlugin extends Plugin {
 
                     @Override
                     public void error(Exception exception) {
-                        Logger.error(TAG, exception.getMessage(), exception);
-                        call.reject(exception.getMessage());
+                        rejectCall(call, exception);
                     }
                 }
             );
@@ -144,6 +153,15 @@ public class DocumentScannerPlugin extends Plugin {
             notifyListeners(GOOGLE_DOCUMENT_SCANNER_MODULE_INSTALL_PROGRESS_EVENT, result);
         } catch (Exception exception) {
             Logger.error(TAG, exception.getMessage(), exception);
+        }
+    }
+
+    private void rejectCall(@NonNull PluginCall call, @NonNull Exception exception) {
+        Logger.error(TAG, exception.getMessage(), exception);
+        if (exception instanceof CustomException) {
+            call.reject(exception.getMessage(), ((CustomException) exception).getCode());
+        } else {
+            call.reject(exception.getMessage());
         }
     }
 }

@@ -1,4 +1,4 @@
-import { CapacitorException, ExceptionCode, WebPlugin } from '@capacitor/core';
+import { WebPlugin } from '@capacitor/core';
 
 import type {
   BarcodeDetectorFormat,
@@ -34,6 +34,10 @@ export class BarcodeScannerWeb
   extends WebPlugin
   implements BarcodeScannerPlugin
 {
+  private static errorUnavailable =
+    'This method is not available on this device.';
+  private static errorUnimplemented = 'Not implemented on web.';
+
   private readonly _isSupported = 'BarcodeDetector' in window;
   private readonly errorVideoElementMissing = 'videoElement must be provided.';
   private readonly errorBlobMissing = 'blob must be provided.';
@@ -45,21 +49,31 @@ export class BarcodeScannerWeb
 
   async startScan(options?: StartScanOptions): Promise<void> {
     if (!this._isSupported) {
-      throw this.createUnavailableException();
+      throw this.unavailable(BarcodeScannerWeb.errorUnavailable);
+    }
+    if (!navigator.mediaDevices?.getUserMedia) {
+      throw this.unavailable(BarcodeScannerWeb.errorUnavailable);
     }
     if (!options?.videoElement) {
       throw new Error(this.errorVideoElementMissing);
     }
     this.videoElement = options.videoElement;
-    this.stream = await navigator.mediaDevices.getUserMedia({
-      video: {
-        facingMode: {
-          ideal:
-            options?.lensFacing === LensFacing.Front ? 'user' : 'environment',
+    try {
+      this.stream = await navigator.mediaDevices.getUserMedia({
+        video: {
+          facingMode: {
+            ideal:
+              options?.lensFacing === LensFacing.Front ? 'user' : 'environment',
+          },
         },
-      },
-      audio: false,
-    });
+        audio: false,
+      });
+    } catch (error) {
+      if (error instanceof DOMException && error.name === 'NotFoundError') {
+        throw this.unavailable(BarcodeScannerWeb.errorUnavailable);
+      }
+      throw error;
+    }
     options.videoElement.srcObject = this.stream;
     await options.videoElement.play();
     const barcodeDetector = new BarcodeDetector();
@@ -78,7 +92,7 @@ export class BarcodeScannerWeb
 
   async stopScan(): Promise<void> {
     if (!this._isSupported) {
-      throw this.createUnavailableException();
+      throw this.unavailable(BarcodeScannerWeb.errorUnavailable);
     }
     if (this.intervalId) {
       clearInterval(this.intervalId);
@@ -98,7 +112,7 @@ export class BarcodeScannerWeb
     options: ReadBarcodesFromImageOptions,
   ): Promise<ReadBarcodesFromImageResult> {
     if (!this._isSupported) {
-      throw this.createUnavailableException();
+      throw this.unavailable(BarcodeScannerWeb.errorUnavailable);
     }
     if (!options.blob) {
       throw new Error(this.errorBlobMissing);
@@ -117,7 +131,7 @@ export class BarcodeScannerWeb
   }
 
   async scan(): Promise<ScanResult> {
-    throw this.createUnimplementedException();
+    throw this.unimplemented(BarcodeScannerWeb.errorUnimplemented);
   }
 
   async isSupported(): Promise<IsSupportedResult> {
@@ -125,19 +139,19 @@ export class BarcodeScannerWeb
   }
 
   async enableTorch(): Promise<void> {
-    throw this.createUnimplementedException();
+    throw this.unimplemented(BarcodeScannerWeb.errorUnimplemented);
   }
 
   async disableTorch(): Promise<void> {
-    throw this.createUnimplementedException();
+    throw this.unimplemented(BarcodeScannerWeb.errorUnimplemented);
   }
 
   async toggleTorch(): Promise<void> {
-    throw this.createUnimplementedException();
+    throw this.unimplemented(BarcodeScannerWeb.errorUnimplemented);
   }
 
   async isTorchEnabled(): Promise<IsTorchEnabledResult> {
-    throw this.createUnimplementedException();
+    throw this.unimplemented(BarcodeScannerWeb.errorUnimplemented);
   }
 
   async isTorchAvailable(): Promise<IsTorchAvailableResult> {
@@ -145,31 +159,31 @@ export class BarcodeScannerWeb
   }
 
   async setZoomRatio(_options: SetZoomRatioOptions): Promise<void> {
-    throw this.createUnimplementedException();
+    throw this.unimplemented(BarcodeScannerWeb.errorUnimplemented);
   }
 
   async getZoomRatio(): Promise<GetZoomRatioResult> {
-    throw this.createUnimplementedException();
+    throw this.unimplemented(BarcodeScannerWeb.errorUnimplemented);
   }
 
   async getMinZoomRatio(): Promise<GetMinZoomRatioResult> {
-    throw this.createUnimplementedException();
+    throw this.unimplemented(BarcodeScannerWeb.errorUnimplemented);
   }
 
   async getMaxZoomRatio(): Promise<GetMaxZoomRatioResult> {
-    throw this.createUnimplementedException();
+    throw this.unimplemented(BarcodeScannerWeb.errorUnimplemented);
   }
 
   async openSettings(): Promise<void> {
-    throw this.createUnimplementedException();
+    throw this.unimplemented(BarcodeScannerWeb.errorUnimplemented);
   }
 
   async isGoogleBarcodeScannerModuleAvailable(): Promise<IsGoogleBarcodeScannerModuleAvailableResult> {
-    throw this.createUnimplementedException();
+    throw this.unimplemented(BarcodeScannerWeb.errorUnimplemented);
   }
 
   async installGoogleBarcodeScannerModule(): Promise<void> {
-    throw this.createUnimplementedException();
+    throw this.unimplemented(BarcodeScannerWeb.errorUnimplemented);
   }
 
   async checkPermissions(): Promise<PermissionStatus> {
@@ -199,20 +213,6 @@ export class BarcodeScannerWeb
         camera: 'denied',
       };
     }
-  }
-
-  private createUnavailableException(): CapacitorException {
-    return new CapacitorException(
-      'This plugin method is not available on this platform.',
-      ExceptionCode.Unavailable,
-    );
-  }
-
-  private createUnimplementedException(): CapacitorException {
-    return new CapacitorException(
-      'This method is not implemented on web.',
-      ExceptionCode.Unimplemented,
-    );
   }
 
   private handleScannedBarcodes(barcodes: DetectedBarcode[]): void {
