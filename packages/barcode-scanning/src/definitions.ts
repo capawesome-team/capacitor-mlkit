@@ -80,7 +80,9 @@ export interface BarcodeScannerPlugin {
    */
   isTorchEnabled(): Promise<IsTorchEnabledResult>;
   /**
-   * Returns whether or not the camera's torch (flash) is available.
+   * Returns whether or not the torch (flash) of the camera of the active scan is available.
+   *
+   * Resolves with `false` if no scan is active.
    *
    * @since 7.2.0
    */

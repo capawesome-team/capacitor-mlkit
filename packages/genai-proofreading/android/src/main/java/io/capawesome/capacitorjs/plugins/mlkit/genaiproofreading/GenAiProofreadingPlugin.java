@@ -7,6 +7,7 @@ import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
+import io.capawesome.capacitorjs.plugins.mlkit.genaiproofreading.classes.CustomException;
 import io.capawesome.capacitorjs.plugins.mlkit.genaiproofreading.classes.events.DownloadProgressEvent;
 import io.capawesome.capacitorjs.plugins.mlkit.genaiproofreading.classes.events.InferenceProgressEvent;
 import io.capawesome.capacitorjs.plugins.mlkit.genaiproofreading.classes.options.FeatureOptions;
@@ -128,7 +129,11 @@ public class GenAiProofreadingPlugin extends Plugin {
             message = ERROR_UNKNOWN_ERROR;
         }
         Logger.error(TAG, message, exception);
-        call.reject(message);
+        if (exception instanceof CustomException) {
+            call.reject(message, ((CustomException) exception).getCode());
+        } else {
+            call.reject(message);
+        }
     }
 
     private void resolveCall(@NonNull PluginCall call) {

@@ -1,4 +1,4 @@
-import { CapacitorException, ExceptionCode, WebPlugin } from '@capacitor/core';
+import { WebPlugin } from '@capacitor/core';
 
 import type {
   SubjectSegmentationPlugin,
@@ -14,21 +14,14 @@ export class SubjectSegmentationWeb
   public async processImage(
     _options: ProcessImageOptions,
   ): Promise<ProcessImageResult> {
-    throw this.createUnimplementedException();
-  }
-
-  private createUnimplementedException(): CapacitorException {
-    return new CapacitorException(
-      'This plugin method is not implemented on this platform.',
-      ExceptionCode.Unimplemented,
-    );
+    throw this.unimplemented('Not implemented on web.');
   }
 
   async isGoogleSubjectSegmentationModuleAvailable(): Promise<IsGoogleSubjectSegmentationModuleAvailableResult> {
-    throw this.createUnimplementedException();
+    throw this.unimplemented('Not implemented on web.');
   }
 
   async installGoogleSubjectSegmentationModule(): Promise<void> {
-    throw this.createUnimplementedException();
+    throw this.unimplemented('Not implemented on web.');
   }
 }

@@ -106,7 +106,19 @@ typealias MLKitBarcodeScanner = MLKitBarcodeScanning.BarcodeScanner
     }
 
     @objc public func isSupported() -> Bool {
-        return UIImagePickerController.isSourceTypeAvailable(.camera)
+        return isCameraAvailable()
+    }
+
+    @objc public func isCameraAvailable() -> Bool {
+        return isCameraAvailable(lensFacing: .back) || isCameraAvailable(lensFacing: .front)
+    }
+
+    @objc public func isCameraAvailable(lensFacing: AVCaptureDevice.Position) -> Bool {
+        return BarcodeScannerHelper.getCaptureDevice(lensFacing: lensFacing) != nil
+    }
+
+    @objc public func isCameraActive() -> Bool {
+        return cameraView?.getCaptureDevice() != nil
     }
 
     @objc public func enableTorch() {

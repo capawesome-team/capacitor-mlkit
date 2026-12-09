@@ -1,4 +1,4 @@
-import { CapacitorException, ExceptionCode, WebPlugin } from '@capacitor/core';
+import { WebPlugin } from '@capacitor/core';
 
 import type {
   DocumentScannerPlugin,
@@ -10,22 +10,15 @@ export class DocumentScannerWeb
   extends WebPlugin
   implements DocumentScannerPlugin
 {
-  private createUnimplementedException(): CapacitorException {
-    return new CapacitorException(
-      'This plugin method is not implemented on this platform.',
-      ExceptionCode.Unimplemented,
-    );
-  }
-
   async scanDocument(): Promise<ScanResult> {
-    throw this.createUnimplementedException();
+    throw this.unimplemented('Not implemented on web.');
   }
 
   async isGoogleDocumentScannerModuleAvailable(): Promise<IsGoogleDocumentScannerModuleAvailableResult> {
-    throw this.createUnimplementedException();
+    throw this.unimplemented('Not implemented on web.');
   }
 
   async installGoogleDocumentScannerModule(): Promise<void> {
-    throw this.createUnimplementedException();
+    throw this.unimplemented('Not implemented on web.');
   }
 }

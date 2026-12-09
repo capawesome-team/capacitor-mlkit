@@ -1,4 +1,4 @@
-import { CapacitorException, ExceptionCode, WebPlugin } from '@capacitor/core';
+import { WebPlugin } from '@capacitor/core';
 
 import type {
   DeleteDownloadedModelOptions,
@@ -16,27 +16,20 @@ export class EntityExtractionWeb
   public async deleteDownloadedModel(
     _options: DeleteDownloadedModelOptions,
   ): Promise<void> {
-    throw this.createUnimplementedException();
+    throw this.unimplemented('Not implemented on web.');
   }
 
   public async downloadModel(_options: DownloadModelOptions): Promise<void> {
-    throw this.createUnimplementedException();
+    throw this.unimplemented('Not implemented on web.');
   }
 
   public async extractEntities(
     _options: ExtractEntitiesOptions,
   ): Promise<ExtractEntitiesResult> {
-    throw this.createUnimplementedException();
+    throw this.unimplemented('Not implemented on web.');
   }
 
   public async getDownloadedModels(): Promise<GetDownloadedModelsResult> {
-    throw this.createUnimplementedException();
-  }
-
-  private createUnimplementedException(): CapacitorException {
-    return new CapacitorException(
-      'This method is not implemented on web.',
-      ExceptionCode.Unimplemented,
-    );
+    throw this.unimplemented('Not implemented on web.');
   }
 }

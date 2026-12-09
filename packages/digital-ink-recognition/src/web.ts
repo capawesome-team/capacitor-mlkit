@@ -1,4 +1,4 @@
-import { CapacitorException, ExceptionCode, WebPlugin } from '@capacitor/core';
+import { WebPlugin } from '@capacitor/core';
 
 import type {
   DeleteDownloadedModelOptions,
@@ -16,25 +16,18 @@ export class DigitalInkRecognitionWeb
   public async deleteDownloadedModel(
     _options: DeleteDownloadedModelOptions,
   ): Promise<void> {
-    throw this.createUnimplementedException();
+    throw this.unimplemented('Not implemented on web.');
   }
 
   public async downloadModel(_options: DownloadModelOptions): Promise<void> {
-    throw this.createUnimplementedException();
+    throw this.unimplemented('Not implemented on web.');
   }
 
   public async getDownloadedModels(): Promise<GetDownloadedModelsResult> {
-    throw this.createUnimplementedException();
+    throw this.unimplemented('Not implemented on web.');
   }
 
   public async recognize(_options: RecognizeOptions): Promise<RecognizeResult> {
-    throw this.createUnimplementedException();
-  }
-
-  private createUnimplementedException(): CapacitorException {
-    return new CapacitorException(
-      'This method is not implemented on web.',
-      ExceptionCode.Unimplemented,
-    );
+    throw this.unimplemented('Not implemented on web.');
   }
 }

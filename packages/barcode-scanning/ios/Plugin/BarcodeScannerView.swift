@@ -55,10 +55,7 @@ public protocol BarcodeScannerViewDelegate {
         // block
         captureSessionQueue.sync {
             do {
-                captureDevice = AVCaptureDevice.default(.builtInTripleCamera, for: AVMediaType.video, position: settings.lensFacing)
-                if captureDevice == nil {
-                    captureDevice = AVCaptureDevice.default(.builtInWideAngleCamera, for: AVMediaType.video, position: settings.lensFacing)
-                }
+                captureDevice = BarcodeScannerHelper.getCaptureDevice(lensFacing: settings.lensFacing)
                 guard let captureDevice = captureDevice else {
                     throw RuntimeError(implementation.plugin.errorNoCaptureDeviceAvailable)
                 }

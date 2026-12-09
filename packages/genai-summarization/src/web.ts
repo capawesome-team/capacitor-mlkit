@@ -1,4 +1,4 @@
-import { CapacitorException, ExceptionCode, WebPlugin } from '@capacitor/core';
+import { WebPlugin } from '@capacitor/core';
 
 import type {
   CheckFeatureStatusResult,
@@ -15,21 +15,14 @@ export class GenAiSummarizationWeb
   public async checkFeatureStatus(
     _options?: FeatureOptions,
   ): Promise<CheckFeatureStatusResult> {
-    throw this.createUnimplementedException();
+    throw this.unimplemented('Not implemented on web.');
   }
 
   public async downloadFeature(_options?: FeatureOptions): Promise<void> {
-    throw this.createUnimplementedException();
+    throw this.unimplemented('Not implemented on web.');
   }
 
   public async summarize(_options: SummarizeOptions): Promise<SummarizeResult> {
-    throw this.createUnimplementedException();
-  }
-
-  private createUnimplementedException(): CapacitorException {
-    return new CapacitorException(
-      'This plugin method is not implemented on this platform.',
-      ExceptionCode.Unimplemented,
-    );
+    throw this.unimplemented('Not implemented on web.');
   }
 }
