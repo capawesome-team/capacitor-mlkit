@@ -266,11 +266,11 @@ public class BarcodeScannerPlugin: CAPPlugin, CAPBridgedPlugin {
     }
 
     private func rejectCallAsUnavailable(_ call: CAPPluginCall) {
-        call.unavailable("This method is not available on this platform.")
+        call.unavailable("This method is not available on this device.")
     }
 
     private func rejectCallAsUnimplemented(_ call: CAPPluginCall) {
-        call.unimplemented("This method is not available on this platform.")
+        call.unimplemented("This method is not implemented on this platform.")
     }
 
     func notifyBarcodeScannedListener(barcode: Barcode, imageSize: CGSize, videoOrientation: AVCaptureVideoOrientation?) {
