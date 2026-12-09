@@ -16,7 +16,6 @@
     "@capacitor-mlkit/genai-prompt": "file:..",
     "@capacitor/android": "9.0.0",
     "@capacitor/core": "9.0.0",
-    "@capacitor/ios": "9.0.0",
     "@capawesome/capacitor-file-picker": "^8.0.3"
   },
   "devDependencies": {
