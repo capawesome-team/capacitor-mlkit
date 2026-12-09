@@ -256,6 +256,8 @@ removeAllListeners() => Promise<void>
 
 Remove all listeners for this plugin.
 
+Only available on Android.
+
 **Since:** 8.2.0
 
 --------------------

@@ -15,8 +15,7 @@
   "dependencies": {
     "@capacitor-mlkit/genai-rewriting": "file:..",
     "@capacitor/android": "9.0.0",
-    "@capacitor/core": "9.0.0",
-    "@capacitor/ios": "9.0.0"
+    "@capacitor/core": "9.0.0"
   },
   "devDependencies": {
     "@capacitor/cli": "9.0.0",

@@ -118,6 +118,8 @@ export interface GenAiSpeechRecognitionPlugin {
   /**
    * Remove all listeners for this plugin.
    *
+   * Only available on Android.
+   *
    * @since 8.2.0
    */
   removeAllListeners(): Promise<void>;

@@ -11,7 +11,15 @@ This is a comprehensive list of the breaking changes introduced in the major ver
 
 ### Capacitor 9
 
-This plugin now requires **Capacitor 9**. The minimum Android SDK version is **26** and the iOS deployment target is **16.0**. See the [Capacitor 9 update guide](https://capacitorjs.com/docs/updating/9-0) to update your app.
+This plugin now requires **Capacitor 9**. The minimum Android SDK version is **26**. See the [Capacitor 9 update guide](https://capacitorjs.com/docs/updating/9-0) to update your app.
+
+### iOS support
+
+This plugin is only available on Android and no longer ships any iOS code. On iOS, every method now rejects with the error code `UNIMPLEMENTED`.
+
+Before, `processImage(...)`, `isGoogleSubjectSegmentationModuleAvailable()` and `installGoogleSubjectSegmentationModule()` already rejected with `UNIMPLEMENTED`. `addListener(...)` and `removeAllListeners()` resolved without doing anything. They now reject too, so call them only on Android.
+
+The CocoaPods pod `CapacitorMlkitSubjectSegmentation` is gone. Run `npx cap sync` after the update to remove it from your iOS project.
 
 ### Android Gradle variables
 
