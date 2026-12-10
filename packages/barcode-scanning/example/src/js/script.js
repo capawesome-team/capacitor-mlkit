@@ -190,10 +190,10 @@ document.addEventListener('DOMContentLoaded', () => {
         setResult('Module installation started.');
       }),
     );
-  document.querySelector('#is-supported').addEventListener('click', () =>
+  document.querySelector('#is-available').addEventListener('click', () =>
     runWithResult(async () => {
-      const { supported } = await BarcodeScanner.isSupported();
-      setResult(`Supported: ${supported}`);
+      const { isAvailable } = await BarcodeScanner.isAvailable();
+      setResult(`Available: ${isAvailable}`);
     }),
   );
   document.querySelector('#check-permissions').addEventListener('click', () =>

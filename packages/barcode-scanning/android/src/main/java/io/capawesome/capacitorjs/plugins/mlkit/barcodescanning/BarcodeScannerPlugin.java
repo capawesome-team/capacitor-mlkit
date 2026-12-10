@@ -207,6 +207,18 @@ public class BarcodeScannerPlugin extends Plugin {
     }
 
     @PluginMethod
+    public void isAvailable(PluginCall call) {
+        try {
+            JSObject result = new JSObject();
+            result.put("isAvailable", implementation.isAvailable());
+            call.resolve(result);
+        } catch (Exception exception) {
+            Logger.error(TAG, exception.getMessage(), exception);
+            call.reject(exception.getMessage());
+        }
+    }
+
+    @PluginMethod
     public void isSupported(PluginCall call) {
         try {
             JSObject result = new JSObject();

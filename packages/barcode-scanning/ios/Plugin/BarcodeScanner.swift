@@ -105,6 +105,10 @@ typealias MLKitBarcodeScanner = MLKitBarcodeScanning.BarcodeScanner
         }
     }
 
+    @objc public func isAvailable() -> Bool {
+        return isCameraAvailable()
+    }
+
     @objc public func isSupported() -> Bool {
         return isCameraAvailable()
     }

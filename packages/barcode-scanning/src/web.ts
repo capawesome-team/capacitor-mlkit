@@ -12,6 +12,7 @@ import type {
   GetMaxZoomRatioResult,
   GetMinZoomRatioResult,
   GetZoomRatioResult,
+  IsAvailableResult,
   IsGoogleBarcodeScannerModuleAvailableResult,
   IsSupportedResult,
   IsTorchAvailableResult,
@@ -132,6 +133,10 @@ export class BarcodeScannerWeb
 
   async scan(): Promise<ScanResult> {
     throw this.unimplemented(BarcodeScannerWeb.errorUnimplemented);
+  }
+
+  async isAvailable(): Promise<IsAvailableResult> {
+    return { isAvailable: this._isSupported };
   }
 
   async isSupported(): Promise<IsSupportedResult> {

@@ -251,16 +251,16 @@ App.addListener('appRestoredResult', event => {
 });
 ```
 
-### Check if the barcode scanner is supported
+### Check if barcode scanning is available
 
 Check whether the device has a camera that can be used for barcode scanning:
 
 ```typescript
 import { BarcodeScanner } from '@capacitor-mlkit/barcode-scanning';
 
-const isSupported = async () => {
-  const { supported } = await BarcodeScanner.isSupported();
-  return supported;
+const isAvailable = async () => {
+  const { isAvailable } = await BarcodeScanner.isAvailable();
+  return isAvailable;
 };
 ```
 
@@ -410,6 +410,7 @@ If you can't see the camera view, make sure all elements in the DOM are not visi
 * [`stopScan()`](#stopscan)
 * [`readBarcodesFromImage(...)`](#readbarcodesfromimage)
 * [`scan(...)`](#scan)
+* [`isAvailable()`](#isavailable)
 * [`isSupported()`](#issupported)
 * [`enableTorch()`](#enabletorch)
 * [`disableTorch()`](#disabletorch)
@@ -515,6 +516,27 @@ Only available on Android and iOS.
 **Returns:** <code>Promise&lt;<a href="#scanresult">ScanResult</a>&gt;</code>
 
 **Since:** 0.0.1
+
+--------------------
+
+
+### isAvailable()
+
+```typescript
+isAvailable() => Promise<IsAvailableResult>
+```
+
+Check whether barcode scanning is available on the device.
+
+On **Android** and **iOS**, this resolves to `true` if the device has
+a camera.
+
+On **Web**, this resolves to `true` if the `BarcodeDetector` API is
+available.
+
+**Returns:** <code>Promise&lt;<a href="#isavailableresult">IsAvailableResult</a>&gt;</code>
+
+**Since:** 9.0.0
 
 --------------------
 
@@ -1025,6 +1047,13 @@ Remove all listeners for this plugin.
 | -------------- | ---------------------------- | ---------------------------------------------------------------------------------------- | ----- |
 | **`formats`**  | <code>BarcodeFormat[]</code> | Improve the speed of the barcode scanner by configuring the barcode formats to scan for. | 0.0.1 |
 | **`autoZoom`** | <code>boolean</code>         | Toggle the auto zoom feature.                                                            | 7.4.0 |
+
+
+#### IsAvailableResult
+
+| Prop              | Type                 | Description                                                 | Since |
+| ----------------- | -------------------- | ----------------------------------------------------------- | ----- |
+| **`isAvailable`** | <code>boolean</code> | Whether or not barcode scanning is available on the device. | 9.0.0 |
 
 
 #### IsSupportedResult
