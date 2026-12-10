@@ -7,7 +7,6 @@ import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
-import io.capawesome.capacitorjs.plugins.mlkit.genairewriting.classes.CustomException;
 import io.capawesome.capacitorjs.plugins.mlkit.genairewriting.classes.events.DownloadProgressEvent;
 import io.capawesome.capacitorjs.plugins.mlkit.genairewriting.classes.events.InferenceProgressEvent;
 import io.capawesome.capacitorjs.plugins.mlkit.genairewriting.classes.options.FeatureOptions;
@@ -129,11 +128,7 @@ public class GenAiRewritingPlugin extends Plugin {
             message = ERROR_UNKNOWN_ERROR;
         }
         Logger.error(TAG, message, exception);
-        if (exception instanceof CustomException) {
-            call.reject(message, ((CustomException) exception).getCode());
-        } else {
-            call.reject(message);
-        }
+        call.reject(message);
     }
 
     private void resolveCall(@NonNull PluginCall call) {

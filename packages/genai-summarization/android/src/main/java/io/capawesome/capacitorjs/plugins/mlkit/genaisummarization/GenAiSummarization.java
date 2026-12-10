@@ -11,7 +11,6 @@ import com.google.mlkit.genai.summarization.SummarizationRequest;
 import com.google.mlkit.genai.summarization.SummarizationResult;
 import com.google.mlkit.genai.summarization.Summarizer;
 import com.google.mlkit.genai.summarization.SummarizerOptions;
-import io.capawesome.capacitorjs.plugins.mlkit.genaisummarization.classes.CustomExceptions;
 import io.capawesome.capacitorjs.plugins.mlkit.genaisummarization.classes.events.DownloadProgressEvent;
 import io.capawesome.capacitorjs.plugins.mlkit.genaisummarization.classes.events.InferenceProgressEvent;
 import io.capawesome.capacitorjs.plugins.mlkit.genaisummarization.classes.options.FeatureOptions;
@@ -61,10 +60,6 @@ public class GenAiSummarization {
         future.addListener(() -> {
             try {
                 int featureStatus = future.get();
-                if (featureStatus == FeatureStatus.UNAVAILABLE) {
-                    callback.error(CustomExceptions.UNAVAILABLE);
-                    return;
-                }
                 if (featureStatus == FeatureStatus.AVAILABLE) {
                     callback.success();
                     return;
@@ -103,24 +98,13 @@ public class GenAiSummarization {
     public void summarize(@NonNull SummarizeOptions options, @NonNull NonEmptyResultCallback<SummarizeResult> callback) {
         Summarizer summarizer = getSummarizer(options);
         SummarizationRequest request = SummarizationRequest.builder(options.getText()).build();
-        ListenableFuture<Integer> featureStatusFuture = summarizer.checkFeatureStatus();
-        featureStatusFuture.addListener(() -> {
+        ListenableFuture<SummarizationResult> future = summarizer.runInference(request, additionalText ->
+            plugin.notifyInferenceProgressListeners(new InferenceProgressEvent(additionalText))
+        );
+        future.addListener(() -> {
             try {
-                if (featureStatusFuture.get() == FeatureStatus.UNAVAILABLE) {
-                    callback.error(CustomExceptions.UNAVAILABLE);
-                    return;
-                }
-                ListenableFuture<SummarizationResult> future = summarizer.runInference(request, additionalText ->
-                    plugin.notifyInferenceProgressListeners(new InferenceProgressEvent(additionalText))
-                );
-                future.addListener(() -> {
-                    try {
-                        SummarizationResult result = future.get();
-                        callback.success(new SummarizeResult(result.getSummary()));
-                    } catch (Exception exception) {
-                        callback.error(unwrapException(exception));
-                    }
-                }, executor);
+                SummarizationResult result = future.get();
+                callback.success(new SummarizeResult(result.getSummary()));
             } catch (Exception exception) {
                 callback.error(unwrapException(exception));
             }

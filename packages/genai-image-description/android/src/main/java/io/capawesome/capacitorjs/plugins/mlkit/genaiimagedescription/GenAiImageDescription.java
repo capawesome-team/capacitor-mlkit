@@ -16,7 +16,6 @@ import com.google.mlkit.genai.imagedescription.ImageDescriberOptions;
 import com.google.mlkit.genai.imagedescription.ImageDescription;
 import com.google.mlkit.genai.imagedescription.ImageDescriptionRequest;
 import com.google.mlkit.genai.imagedescription.ImageDescriptionResult;
-import io.capawesome.capacitorjs.plugins.mlkit.genaiimagedescription.classes.CustomExceptions;
 import io.capawesome.capacitorjs.plugins.mlkit.genaiimagedescription.classes.events.DownloadProgressEvent;
 import io.capawesome.capacitorjs.plugins.mlkit.genaiimagedescription.classes.events.InferenceProgressEvent;
 import io.capawesome.capacitorjs.plugins.mlkit.genaiimagedescription.classes.options.DescribeImageOptions;
@@ -67,24 +66,13 @@ public class GenAiImageDescription {
         }
         ImageDescriber imageDescriber = getImageDescriber();
         ImageDescriptionRequest request = ImageDescriptionRequest.builder(bitmap).build();
-        ListenableFuture<Integer> featureStatusFuture = imageDescriber.checkFeatureStatus();
-        featureStatusFuture.addListener(() -> {
+        ListenableFuture<ImageDescriptionResult> future = imageDescriber.runInference(request, additionalText ->
+            plugin.notifyInferenceProgressListeners(new InferenceProgressEvent(additionalText))
+        );
+        future.addListener(() -> {
             try {
-                if (featureStatusFuture.get() == FeatureStatus.UNAVAILABLE) {
-                    callback.error(CustomExceptions.UNAVAILABLE);
-                    return;
-                }
-                ListenableFuture<ImageDescriptionResult> future = imageDescriber.runInference(request, additionalText ->
-                    plugin.notifyInferenceProgressListeners(new InferenceProgressEvent(additionalText))
-                );
-                future.addListener(() -> {
-                    try {
-                        ImageDescriptionResult result = future.get();
-                        callback.success(new DescribeImageResult(result.getDescription()));
-                    } catch (Exception exception) {
-                        callback.error(unwrapException(exception));
-                    }
-                }, executor);
+                ImageDescriptionResult result = future.get();
+                callback.success(new DescribeImageResult(result.getDescription()));
             } catch (Exception exception) {
                 callback.error(unwrapException(exception));
             }
@@ -97,10 +85,6 @@ public class GenAiImageDescription {
         future.addListener(() -> {
             try {
                 int featureStatus = future.get();
-                if (featureStatus == FeatureStatus.UNAVAILABLE) {
-                    callback.error(CustomExceptions.UNAVAILABLE);
-                    return;
-                }
                 if (featureStatus == FeatureStatus.AVAILABLE) {
                     callback.success();
                     return;

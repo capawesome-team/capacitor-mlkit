@@ -43,10 +43,6 @@ dependencies {
 }
 ```
 
-### Error codes
-
-On Android, `processImage(...)` and `installGoogleSubjectSegmentationModule()` now reject with the error code `UNAVAILABLE` if Google Play services is missing, too old or turned off on the device. In this case, `isGoogleSubjectSegmentationModuleAvailable()` now resolves with `available: false`. Before, these methods rejected with the error message of Google Play services and no code. If your app handles this case, check for the `UNAVAILABLE` error code.
-
 ## Version 8.x.x
 
 ### Capacitor 8

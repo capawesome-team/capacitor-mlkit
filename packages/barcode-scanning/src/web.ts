@@ -59,22 +59,15 @@ export class BarcodeScannerWeb
       throw new Error(this.errorVideoElementMissing);
     }
     this.videoElement = options.videoElement;
-    try {
-      this.stream = await navigator.mediaDevices.getUserMedia({
-        video: {
-          facingMode: {
-            ideal:
-              options?.lensFacing === LensFacing.Front ? 'user' : 'environment',
-          },
+    this.stream = await navigator.mediaDevices.getUserMedia({
+      video: {
+        facingMode: {
+          ideal:
+            options?.lensFacing === LensFacing.Front ? 'user' : 'environment',
         },
-        audio: false,
-      });
-    } catch (error) {
-      if (error instanceof DOMException && error.name === 'NotFoundError') {
-        throw this.unavailable(BarcodeScannerWeb.errorUnavailable);
-      }
-      throw error;
-    }
+      },
+      audio: false,
+    });
     options.videoElement.srcObject = this.stream;
     await options.videoElement.play();
     const barcodeDetector = new BarcodeDetector();

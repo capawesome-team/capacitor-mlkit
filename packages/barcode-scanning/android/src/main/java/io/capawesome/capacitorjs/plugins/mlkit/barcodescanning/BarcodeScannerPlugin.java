@@ -24,7 +24,6 @@ import com.getcapacitor.annotation.CapacitorPlugin;
 import com.getcapacitor.annotation.Permission;
 import com.getcapacitor.annotation.PermissionCallback;
 import com.google.mlkit.vision.barcode.common.Barcode;
-import io.capawesome.capacitorjs.plugins.mlkit.barcodescanning.classes.CustomException;
 import io.capawesome.capacitorjs.plugins.mlkit.barcodescanning.classes.options.SetZoomRatioOptions;
 import io.capawesome.capacitorjs.plugins.mlkit.barcodescanning.classes.results.GetMaxZoomRatioResult;
 import io.capawesome.capacitorjs.plugins.mlkit.barcodescanning.classes.results.GetMinZoomRatioResult;
@@ -190,13 +189,21 @@ public class BarcodeScannerPlugin extends Plugin {
             scanSettings.formats = formats;
             scanSettings.autoZoom = autoZoom;
 
-            implementation.scan(
-                scanSettings,
-                call,
-                new ScanResultCallback() {
+            implementation.isGoogleBarcodeScannerModuleAvailable(
+                new IsGoogleBarodeScannerModuleAvailableResultCallback() {
+                    @Override
+                    public void success(boolean isAvailable) {
+                        if (isAvailable) {
+                            implementation.scan(scanSettings, call);
+                        } else {
+                            call.reject(ERROR_GOOGLE_BARCODE_SCANNER_MODULE_NOT_AVAILABLE);
+                        }
+                    }
+
                     @Override
                     public void error(Exception exception) {
-                        rejectCall(call, exception);
+                        Logger.error(TAG, exception.getMessage(), exception);
+                        call.reject(exception.getMessage());
                     }
                 }
             );
@@ -624,11 +631,7 @@ public class BarcodeScannerPlugin extends Plugin {
 
     private void rejectCall(@NonNull PluginCall call, @NonNull Exception exception) {
         Logger.error(TAG, exception.getMessage(), exception);
-        if (exception instanceof CustomException) {
-            call.reject(exception.getMessage(), ((CustomException) exception).getCode());
-        } else {
-            call.reject(exception.getMessage());
-        }
+        call.reject(exception.getMessage());
     }
 
     private void rejectCallAsUnavailable(@NonNull PluginCall call) {

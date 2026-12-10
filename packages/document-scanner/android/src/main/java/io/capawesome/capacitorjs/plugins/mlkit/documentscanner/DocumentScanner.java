@@ -3,22 +3,16 @@ package io.capawesome.capacitorjs.plugins.mlkit.documentscanner;
 import android.content.Intent;
 import androidx.activity.result.IntentSenderRequest;
 import androidx.activity.result.contract.ActivityResultContracts;
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import com.getcapacitor.PluginCall;
-import com.google.android.gms.common.ConnectionResult;
-import com.google.android.gms.common.api.ApiException;
-import com.google.android.gms.common.api.UnsupportedApiCallException;
 import com.google.android.gms.common.moduleinstall.InstallStatusListener;
 import com.google.android.gms.common.moduleinstall.ModuleInstall;
 import com.google.android.gms.common.moduleinstall.ModuleInstallClient;
 import com.google.android.gms.common.moduleinstall.ModuleInstallRequest;
 import com.google.android.gms.common.moduleinstall.ModuleInstallStatusUpdate;
-import com.google.mlkit.common.MlKitException;
 import com.google.mlkit.vision.documentscanner.GmsDocumentScanner;
 import com.google.mlkit.vision.documentscanner.GmsDocumentScannerOptions;
 import com.google.mlkit.vision.documentscanner.GmsDocumentScanning;
-import io.capawesome.capacitorjs.plugins.mlkit.documentscanner.classes.CustomExceptions;
 
 public class DocumentScanner {
 
@@ -29,7 +23,7 @@ public class DocumentScanner {
         this.plugin = plugin;
     }
 
-    public void startScan(PluginCall call, StartScanResultCallback callback) {
+    public void startScan(PluginCall call) {
         boolean galleryImportAllowed = call.getBoolean("galleryImportAllowed", false);
         int pageLimit = call.getInt("pageLimit", 10);
         String resultFormatsOption = call.getString("resultFormats", "JPEG_PDF");
@@ -81,13 +75,8 @@ public class DocumentScanner {
                 );
                 plugin.startActivityForResult(call, intent, "scanDocumentResult");
             })
-            .addOnFailureListener(exception -> {
-                // ML Kit uses UNSUPPORTED for a device with less than 1.7 GB of RAM.
-                if (exception instanceof MlKitException && ((MlKitException) exception).getErrorCode() == MlKitException.UNSUPPORTED) {
-                    callback.error(CustomExceptions.UNAVAILABLE);
-                    return;
-                }
-                callback.error(new Exception("Failed to start scan intent: " + exception.getMessage()));
+            .addOnFailureListener(e -> {
+                call.reject("Failed to start scan intent: " + e.getMessage());
             });
     }
 
@@ -100,13 +89,7 @@ public class DocumentScanner {
                 boolean isAvailable = response.areModulesAvailable();
                 callback.success(isAvailable);
             })
-            .addOnFailureListener(exception -> {
-                if (isGooglePlayServicesUnavailable(exception)) {
-                    callback.success(false);
-                    return;
-                }
-                callback.error(exception);
-            });
+            .addOnFailureListener(callback::error);
     }
 
     public void installGoogleDocumentScannerModule(InstallDocumentScannerModuleResultCallback callback) {
@@ -126,13 +109,7 @@ public class DocumentScanner {
                     callback.success();
                 }
             })
-            .addOnFailureListener(exception -> {
-                if (isGooglePlayServicesUnavailable(exception)) {
-                    callback.error(CustomExceptions.UNAVAILABLE);
-                    return;
-                }
-                callback.error(exception);
-            });
+            .addOnFailureListener(callback::error);
     }
 
     public void handleGoogleDocumentScannerModuleInstallProgress(
@@ -145,28 +122,6 @@ public class DocumentScanner {
             ModuleInstallClient moduleInstallClient = ModuleInstall.getClient(plugin.getContext());
             moduleInstallClient.unregisterListener(moduleInstallProgressListener);
             moduleInstallProgressListener = null;
-        }
-    }
-
-    private static boolean isGooglePlayServicesUnavailable(@NonNull Exception exception) {
-        if (exception instanceof UnsupportedApiCallException) {
-            return true;
-        }
-        if (!(exception instanceof ApiException)) {
-            return false;
-        }
-        ConnectionResult connectionResult = ((ApiException) exception).getStatus().getConnectionResult();
-        if (connectionResult == null) {
-            return false;
-        }
-        switch (connectionResult.getErrorCode()) {
-            case ConnectionResult.SERVICE_MISSING:
-            case ConnectionResult.SERVICE_VERSION_UPDATE_REQUIRED:
-            case ConnectionResult.SERVICE_DISABLED:
-            case ConnectionResult.SERVICE_INVALID:
-                return true;
-            default:
-                return false;
         }
     }
 }

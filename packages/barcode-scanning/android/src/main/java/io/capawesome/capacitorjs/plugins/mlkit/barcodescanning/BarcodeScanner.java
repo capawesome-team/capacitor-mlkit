@@ -4,7 +4,6 @@
 package io.capawesome.capacitorjs.plugins.mlkit.barcodescanning;
 
 import android.annotation.SuppressLint;
-import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
@@ -36,9 +35,6 @@ import androidx.core.content.ContextCompat;
 import androidx.lifecycle.LifecycleOwner;
 import com.getcapacitor.PermissionState;
 import com.getcapacitor.PluginCall;
-import com.google.android.gms.common.ConnectionResult;
-import com.google.android.gms.common.api.ApiException;
-import com.google.android.gms.common.api.UnsupportedApiCallException;
 import com.google.android.gms.common.moduleinstall.InstallStatusListener;
 import com.google.android.gms.common.moduleinstall.ModuleInstall;
 import com.google.android.gms.common.moduleinstall.ModuleInstallClient;
@@ -51,8 +47,6 @@ import com.google.mlkit.vision.barcode.common.Barcode;
 import com.google.mlkit.vision.codescanner.GmsBarcodeScanner;
 import com.google.mlkit.vision.codescanner.GmsBarcodeScanning;
 import com.google.mlkit.vision.common.InputImage;
-import io.capawesome.capacitorjs.plugins.mlkit.barcodescanning.classes.CustomException;
-import io.capawesome.capacitorjs.plugins.mlkit.barcodescanning.classes.CustomExceptions;
 import io.capawesome.capacitorjs.plugins.mlkit.barcodescanning.classes.options.SetZoomRatioOptions;
 import io.capawesome.capacitorjs.plugins.mlkit.barcodescanning.classes.results.GetMaxZoomRatioResult;
 import io.capawesome.capacitorjs.plugins.mlkit.barcodescanning.classes.results.GetMinZoomRatioResult;
@@ -210,28 +204,11 @@ public class BarcodeScanner implements ImageAnalysis.Analyzer {
             });
     }
 
-    public void scan(ScanSettings scanSettings, PluginCall call, ScanResultCallback callback) {
-        GmsBarcodeScanner scanner = GmsBarcodeScanning.getClient(plugin.getContext());
-        ModuleInstallClient moduleInstallClient = ModuleInstall.getClient(plugin.getContext());
-        moduleInstallClient
-            .areModulesAvailable(scanner)
-            .addOnSuccessListener(response -> {
-                if (!response.areModulesAvailable()) {
-                    callback.error(new Exception(BarcodeScannerPlugin.ERROR_GOOGLE_BARCODE_SCANNER_MODULE_NOT_AVAILABLE));
-                    return;
-                }
-                Intent intent = new Intent(plugin.getContext(), ScanActivity.class);
-                intent.putExtra(ScanActivity.EXTRA_FORMATS, scanSettings.formats);
-                intent.putExtra(ScanActivity.EXTRA_AUTO_ZOOM, scanSettings.autoZoom);
-                plugin.startActivityForResult(call, intent, "scanResult");
-            })
-            .addOnFailureListener(exception -> {
-                if (isGooglePlayServicesUnavailable(exception)) {
-                    callback.error(CustomExceptions.UNAVAILABLE);
-                    return;
-                }
-                callback.error(exception);
-            });
+    public void scan(ScanSettings scanSettings, PluginCall call) {
+        Intent intent = new Intent(plugin.getContext(), ScanActivity.class);
+        intent.putExtra(ScanActivity.EXTRA_FORMATS, scanSettings.formats);
+        intent.putExtra(ScanActivity.EXTRA_AUTO_ZOOM, scanSettings.autoZoom);
+        plugin.startActivityForResult(call, intent, "scanResult");
     }
 
     public void isGoogleBarcodeScannerModuleAvailable(IsGoogleBarodeScannerModuleAvailableResultCallback callback) {
@@ -244,10 +221,6 @@ public class BarcodeScanner implements ImageAnalysis.Analyzer {
                 callback.success(isAvailable);
             })
             .addOnFailureListener(exception -> {
-                if (isGooglePlayServicesUnavailable(exception)) {
-                    callback.success(false);
-                    return;
-                }
                 callback.error(exception);
             });
     }
@@ -267,10 +240,6 @@ public class BarcodeScanner implements ImageAnalysis.Analyzer {
                 }
             })
             .addOnFailureListener(exception -> {
-                if (isGooglePlayServicesUnavailable(exception)) {
-                    callback.error(CustomExceptions.UNAVAILABLE);
-                    return;
-                }
                 callback.error(exception);
             });
     }
@@ -360,14 +329,10 @@ public class BarcodeScanner implements ImageAnalysis.Analyzer {
         return new GetMaxZoomRatioResult(maxZoomRatio);
     }
 
-    public void openSettings(PluginCall call) throws CustomException {
+    public void openSettings(PluginCall call) {
         Uri uri = Uri.fromParts("package", plugin.getAppId(), null);
         Intent intent = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, uri);
-        try {
-            plugin.startActivityForResult(call, intent, "openSettingsResult");
-        } catch (ActivityNotFoundException exception) {
-            throw CustomExceptions.UNAVAILABLE;
-        }
+        plugin.startActivityForResult(call, intent, "openSettingsResult");
     }
 
     public PermissionState getCameraPermission() {
@@ -479,28 +444,6 @@ public class BarcodeScanner implements ImageAnalysis.Analyzer {
         int[] formats = scanSettings.formats.length == 0 ? new int[] { Barcode.FORMAT_ALL_FORMATS } : scanSettings.formats;
         BarcodeScannerOptions options = new BarcodeScannerOptions.Builder().setBarcodeFormats(formats[0], formats).build();
         return options;
-    }
-
-    private static boolean isGooglePlayServicesUnavailable(@NonNull Exception exception) {
-        if (exception instanceof UnsupportedApiCallException) {
-            return true;
-        }
-        if (!(exception instanceof ApiException)) {
-            return false;
-        }
-        ConnectionResult connectionResult = ((ApiException) exception).getStatus().getConnectionResult();
-        if (connectionResult == null) {
-            return false;
-        }
-        switch (connectionResult.getErrorCode()) {
-            case ConnectionResult.SERVICE_MISSING:
-            case ConnectionResult.SERVICE_VERSION_UPDATE_REQUIRED:
-            case ConnectionResult.SERVICE_DISABLED:
-            case ConnectionResult.SERVICE_INVALID:
-                return true;
-            default:
-                return false;
-        }
     }
 
     @Nullable
