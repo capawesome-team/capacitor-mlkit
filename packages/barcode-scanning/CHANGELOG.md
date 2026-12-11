@@ -1,5 +1,31 @@
 # Changelog
 
+## 9.0.0
+
+### Major Changes
+
+- [`5c6fdaec93f7454912ee6d3401b13cc675785f56`](https://github.com/capawesome-team/capacitor-mlkit/commit/5c6fdaec93f7454912ee6d3401b13cc675785f56) ([#375](https://github.com/capawesome-team/capacitor-mlkit/pull/375)): refactor(android)!: no longer read the Gradle version variables of the native SDKs (see `BREAKING.md`)
+
+- [`5c6fdaec93f7454912ee6d3401b13cc675785f56`](https://github.com/capawesome-team/capacitor-mlkit/commit/5c6fdaec93f7454912ee6d3401b13cc675785f56) ([#375](https://github.com/capawesome-team/capacitor-mlkit/pull/375)): feat!: update to Capacitor 9 (see `BREAKING.md`)
+
+- [`72aa638ae860d6f2752c18260411647610b42ffa`](https://github.com/capawesome-team/capacitor-mlkit/commit/72aa638ae860d6f2752c18260411647610b42ffa) ([#381](https://github.com/capawesome-team/capacitor-mlkit/pull/381)): feat(android)!: update the defaults of the `androidxCamera*Version` variables to `1.7.0` (see `BREAKING.md`)
+
+- [`3260556da4fdc5159049fc6a05540488e3f0e2dc`](https://github.com/capawesome-team/capacitor-mlkit/commit/3260556da4fdc5159049fc6a05540488e3f0e2dc) ([#385](https://github.com/capawesome-team/capacitor-mlkit/pull/385)): fix!: reject with the `UNAVAILABLE` error code on devices that cannot run the feature (see `BREAKING.md`)
+
+### Minor Changes
+
+- [`2082e90296e81dea18c742d48790737e95b4bd68`](https://github.com/capawesome-team/capacitor-mlkit/commit/2082e90296e81dea18c742d48790737e95b4bd68) ([#388](https://github.com/capawesome-team/capacitor-mlkit/pull/388)): feat: add `isAvailable()` and deprecate `isSupported()`
+
+- [`c06df7756076a7879ccaf51de0b1a3f0c0bdfc83`](https://github.com/capawesome-team/capacitor-mlkit/commit/c06df7756076a7879ccaf51de0b1a3f0c0bdfc83) ([#384](https://github.com/capawesome-team/capacitor-mlkit/pull/384)): feat(ios): support Swift Package Manager (experimental)
+
+### Patch Changes
+
+- [`72aa638ae860d6f2752c18260411647610b42ffa`](https://github.com/capawesome-team/capacitor-mlkit/commit/72aa638ae860d6f2752c18260411647610b42ffa) ([#381](https://github.com/capawesome-team/capacitor-mlkit/pull/381)): docs: `isTorchAvailable()` is available on Web
+
+- [`72aa638ae860d6f2752c18260411647610b42ffa`](https://github.com/capawesome-team/capacitor-mlkit/commit/72aa638ae860d6f2752c18260411647610b42ffa) ([#381](https://github.com/capawesome-team/capacitor-mlkit/pull/381)): feat(ios): update the ML Kit SDK to `9.0.0`
+
+- [`790731172054370ae275c140578666154388178d`](https://github.com/capawesome-team/capacitor-mlkit/commit/790731172054370ae275c140578666154388178d) ([#386](https://github.com/capawesome-team/capacitor-mlkit/pull/386)): refactor: change the messages of the `UNAVAILABLE` and `UNIMPLEMENTED` errors to "This method is not available on this device." and "This method is not implemented on this platform."
+
 ## 8.2.2
 
 ### Patch Changes

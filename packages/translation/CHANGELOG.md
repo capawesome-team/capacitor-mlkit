@@ -1,5 +1,21 @@
 # Changelog
 
+## 9.0.0
+
+### Major Changes
+
+- [`5c6fdaec93f7454912ee6d3401b13cc675785f56`](https://github.com/capawesome-team/capacitor-mlkit/commit/5c6fdaec93f7454912ee6d3401b13cc675785f56) ([#375](https://github.com/capawesome-team/capacitor-mlkit/pull/375)): refactor(android)!: no longer read the Gradle version variables of the native SDKs (see `BREAKING.md`)
+
+- [`5c6fdaec93f7454912ee6d3401b13cc675785f56`](https://github.com/capawesome-team/capacitor-mlkit/commit/5c6fdaec93f7454912ee6d3401b13cc675785f56) ([#375](https://github.com/capawesome-team/capacitor-mlkit/pull/375)): feat!: update to Capacitor 9 (see `BREAKING.md`)
+
+### Minor Changes
+
+- [`c06df7756076a7879ccaf51de0b1a3f0c0bdfc83`](https://github.com/capawesome-team/capacitor-mlkit/commit/c06df7756076a7879ccaf51de0b1a3f0c0bdfc83) ([#384](https://github.com/capawesome-team/capacitor-mlkit/pull/384)): feat(ios): support Swift Package Manager (experimental)
+
+### Patch Changes
+
+- [`72aa638ae860d6f2752c18260411647610b42ffa`](https://github.com/capawesome-team/capacitor-mlkit/commit/72aa638ae860d6f2752c18260411647610b42ffa) ([#381](https://github.com/capawesome-team/capacitor-mlkit/pull/381)): feat(ios): update the ML Kit SDK to `9.0.0`
+
 ## 8.2.2
 
 ## 8.2.1
