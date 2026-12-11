@@ -37,6 +37,10 @@ dependencies {
 }
 ```
 
+### Swift Package Manager
+
+An app that uses Swift Package Manager (SPM) for its iOS project now includes this plugin on iOS. Before, the Capacitor CLI left the plugin out of such an app. Support for SPM is experimental. See the installation section of the README for what this means for your app.
+
 ## Version 8.x.x
 
 ### Capacitor 8

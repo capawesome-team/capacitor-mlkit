@@ -6,7 +6,12 @@ import Capacitor
  * here: https://capacitorjs.com/docs/plugins/ios
  */
 @objc(PoseDetectionPlugin)
-public class PoseDetectionPlugin: CAPPlugin {
+public class PoseDetectionPlugin: CAPPlugin, CAPBridgedPlugin {
+    public let identifier = "PoseDetectionPlugin"
+    public let jsName = "PoseDetection"
+    public let pluginMethods: [CAPPluginMethod] = [
+        CAPPluginMethod(name: "processImage", returnType: CAPPluginReturnPromise)
+    ]
     public let tag = "PoseDetection"
 
     private var implementation: PoseDetection?

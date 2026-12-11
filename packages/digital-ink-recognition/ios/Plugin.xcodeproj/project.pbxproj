@@ -12,9 +12,7 @@
 		2F98D68224C9AAE500613A4C /* DigitalInkRecognition.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F98D68124C9AAE400613A4C /* DigitalInkRecognition.swift */; };
 		50ADFF92201F53D600D50D53 /* Plugin.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 50ADFF88201F53D600D50D53 /* Plugin.framework */; };
 		50ADFF97201F53D600D50D53 /* DigitalInkRecognitionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50ADFF96201F53D600D50D53 /* DigitalInkRecognitionTests.swift */; };
-		50ADFF99201F53D600D50D53 /* DigitalInkRecognitionPlugin.h in Headers */ = {isa = PBXBuildFile; fileRef = 50ADFF8B201F53D600D50D53 /* DigitalInkRecognitionPlugin.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		50ADFFA42020D75100D50D53 /* Capacitor.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 50ADFFA52020D75100D50D53 /* Capacitor.framework */; };
-		50ADFFA82020EE4F00D50D53 /* DigitalInkRecognitionPlugin.m in Sources */ = {isa = PBXBuildFile; fileRef = 50ADFFA72020EE4F00D50D53 /* DigitalInkRecognitionPlugin.m */; };
 		50E1A94820377CB70090CE1A /* DigitalInkRecognitionPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50E1A94720377CB70090CE1A /* DigitalInkRecognitionPlugin.swift */; };
 		7CA1B0102E1A5D0100000001 /* DeleteDownloadedModelOptions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CA1B0102E1A5D0100000002 /* DeleteDownloadedModelOptions.swift */; };
 		7CA1B0102E1A5D0100000003 /* GetDownloadedModelsResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CA1B0102E1A5D0100000004 /* GetDownloadedModelsResult.swift */; };
@@ -39,13 +37,11 @@
 		2F98D68124C9AAE400613A4C /* DigitalInkRecognition.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DigitalInkRecognition.swift; sourceTree = "<group>"; };
 		3B2A61DA5A1F2DD4F959604D /* Pods_Plugin.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Plugin.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		50ADFF88201F53D600D50D53 /* Plugin.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Plugin.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		50ADFF8B201F53D600D50D53 /* DigitalInkRecognitionPlugin.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DigitalInkRecognitionPlugin.h; sourceTree = "<group>"; };
 		50ADFF8C201F53D600D50D53 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		50ADFF91201F53D600D50D53 /* PluginTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PluginTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		50ADFF96201F53D600D50D53 /* DigitalInkRecognitionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DigitalInkRecognitionTests.swift; sourceTree = "<group>"; };
 		50ADFF98201F53D600D50D53 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		50ADFFA52020D75100D50D53 /* Capacitor.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = Capacitor.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		50ADFFA72020EE4F00D50D53 /* DigitalInkRecognitionPlugin.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DigitalInkRecognitionPlugin.m; sourceTree = "<group>"; };
 		50E1A94720377CB70090CE1A /* DigitalInkRecognitionPlugin.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DigitalInkRecognitionPlugin.swift; sourceTree = "<group>"; };
 		5E23F77F099397094342571A /* Pods-Plugin.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Plugin.debug.xcconfig"; path = "Pods/Target Support Files/Pods-Plugin/Pods-Plugin.debug.xcconfig"; sourceTree = "<group>"; };
 		7CA1B0102E1A5D0100000002 /* DeleteDownloadedModelOptions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeleteDownloadedModelOptions.swift; sourceTree = "<group>"; };
@@ -111,8 +107,6 @@
 				7CA1B0102E1A5D010000000C /* Protocols */,
 				50E1A94720377CB70090CE1A /* DigitalInkRecognitionPlugin.swift */,
 				2F98D68124C9AAE400613A4C /* DigitalInkRecognition.swift */,
-				50ADFF8B201F53D600D50D53 /* DigitalInkRecognitionPlugin.h */,
-				50ADFFA72020EE4F00D50D53 /* DigitalInkRecognitionPlugin.m */,
 				50ADFF8C201F53D600D50D53 /* Info.plist */,
 			);
 			path = Plugin;
@@ -199,7 +193,6 @@
 			isa = PBXHeadersBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				50ADFF99201F53D600D50D53 /* DigitalInkRecognitionPlugin.h in Headers */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -421,7 +414,6 @@
 			files = (
 				50E1A94820377CB70090CE1A /* DigitalInkRecognitionPlugin.swift in Sources */,
 				2F98D68224C9AAE500613A4C /* DigitalInkRecognition.swift in Sources */,
-				50ADFFA82020EE4F00D50D53 /* DigitalInkRecognitionPlugin.m in Sources */,
 				7CA1B0102E1A5D0100000001 /* DeleteDownloadedModelOptions.swift in Sources */,
 				7CA1B0102E1A5D0100000101 /* DownloadModelOptions.swift in Sources */,
 				7CA1B0102E1A5D0100000201 /* RecognizeOptions.swift in Sources */,

@@ -6,7 +6,12 @@ import Capacitor
  * here: https://capacitorjs.com/docs/plugins/ios
  */
 @objc(SmartReplyPlugin)
-public class SmartReplyPlugin: CAPPlugin {
+public class SmartReplyPlugin: CAPPlugin, CAPBridgedPlugin {
+    public let identifier = "SmartReplyPlugin"
+    public let jsName = "SmartReply"
+    public let pluginMethods: [CAPPluginMethod] = [
+        CAPPluginMethod(name: "suggestReplies", returnType: CAPPluginReturnPromise)
+    ]
     public static let tag = "SmartReply"
 
     private var implementation: SmartReply?

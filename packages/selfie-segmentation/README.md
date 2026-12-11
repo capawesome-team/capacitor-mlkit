@@ -41,17 +41,28 @@ npm install @capacitor-mlkit/selfie-segmentation
 npx cap sync
 ```
 
-**Attention**: This plugin **only supports CocoaPods** for iOS dependency management. Swift Package Manager (SPM) is not supported for the ML Kit SDK, see [this comment](https://github.com/googlesamples/mlkit/issues/180#issuecomment-1298964099).
-
 ### iOS
 
 #### CocoaPods
 
-Capacitor creates new iOS projects with Swift Package Manager (SPM) by default. This plugin needs CocoaPods, so add the iOS platform with CocoaPods:
+CocoaPods is the supported way to use this plugin on iOS, because Google ships ML Kit only for CocoaPods. Capacitor creates new iOS projects with Swift Package Manager (SPM) by default, so add the iOS platform with CocoaPods:
 
 ```bash
 npx cap add ios --packagemanager CocoaPods
 ```
+
+#### Swift Package Manager
+
+> [!WARNING]
+> Support for Swift Package Manager is experimental. Google ships no Swift packages for ML Kit. With Swift Package Manager this plugin loads ML Kit from [google-mlkit-swiftpm](https://github.com/d-date/google-mlkit-swiftpm), an unofficial community package. It is not from Google and not from us. Its binaries are rebuilt and changed by a third party and may stop working at any time. Use CocoaPods if you need a supported setup.
+
+Add the following resource bundles to your app:
+
+- `MLKitSegmentationSelfieResources.bundle`
+- `MLKitSegmentationCommonResources.bundle`
+- `MLKitXenoResources.bundle`
+
+Download each bundle as a zip file from the [release page of google-mlkit-swiftpm](https://github.com/d-date/google-mlkit-swiftpm/releases/tag/9.0.4) and unzip it. Then add the bundles to your app target in Xcode, so that they are listed under **Build Phases** > **Copy Bundle Resources**.
 
 ## Configuration
 
@@ -149,7 +160,7 @@ The plugin is available on Android and iOS. The `processImage(...)` method is on
 
 ### Can I install this plugin using Swift Package Manager?
 
-No, this plugin only supports CocoaPods for iOS dependency management because the ML Kit SDK itself does not support Swift Package Manager. Add the iOS platform with CocoaPods as described in the [CocoaPods](#cocoapods) section.
+Yes, but support for Swift Package Manager is experimental. CocoaPods is the supported way. See the [Swift Package Manager](#swift-package-manager) section.
 
 ### How can I adjust the accuracy of the segmentation?
 

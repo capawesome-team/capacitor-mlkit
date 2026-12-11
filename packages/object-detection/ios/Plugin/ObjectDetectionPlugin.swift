@@ -8,7 +8,12 @@ import MLKitObjectDetection
  * here: https://capacitorjs.com/docs/plugins/ios
  */
 @objc(ObjectDetectionPlugin)
-public class ObjectDetectionPlugin: CAPPlugin {
+public class ObjectDetectionPlugin: CAPPlugin, CAPBridgedPlugin {
+    public let identifier = "ObjectDetectionPlugin"
+    public let jsName = "ObjectDetection"
+    public let pluginMethods: [CAPPluginMethod] = [
+        CAPPluginMethod(name: "processImage", returnType: CAPPluginReturnPromise)
+    ]
     public let tag = "ObjectDetection"
 
     private var implementation: ObjectDetection?

@@ -17,8 +17,6 @@
 		A1000000000000000000000B /* ProcessImageOptions.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000000A /* ProcessImageOptions.swift */; };
 		A2000000000000000000000B /* ProcessImageResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000A /* ProcessImageResult.swift */; };
 		A3000000000000000000000B /* CustomError.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3000000000000000000000A /* CustomError.swift */; };
-		A4000000000000000000000B /* ObjectDetectionPlugin.h in Headers */ = {isa = PBXBuildFile; fileRef = A4000000000000000000000A /* ObjectDetectionPlugin.h */; settings = {ATTRIBUTES = (Public, ); }; };
-		A5000000000000000000000B /* ObjectDetectionPlugin.m in Sources */ = {isa = PBXBuildFile; fileRef = A5000000000000000000000A /* ObjectDetectionPlugin.m */; };
 		AC000000000000000000000B /* Result.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC000000000000000000000A /* Result.swift */; };
 /* End PBXBuildFile section */
 
@@ -48,8 +46,6 @@
 		A1000000000000000000000A /* ProcessImageOptions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProcessImageOptions.swift; sourceTree = "<group>"; };
 		A2000000000000000000000A /* ProcessImageResult.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProcessImageResult.swift; sourceTree = "<group>"; };
 		A3000000000000000000000A /* CustomError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomError.swift; sourceTree = "<group>"; };
-		A4000000000000000000000A /* ObjectDetectionPlugin.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ObjectDetectionPlugin.h; sourceTree = "<group>"; };
-		A5000000000000000000000A /* ObjectDetectionPlugin.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ObjectDetectionPlugin.m; sourceTree = "<group>"; };
 		AC000000000000000000000A /* Result.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Result.swift; sourceTree = "<group>"; };
 		F65BB2953ECE002E1EF3E424 /* Pods-PluginTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PluginTests.release.xcconfig"; path = "Pods/Target Support Files/Pods-PluginTests/Pods-PluginTests.release.xcconfig"; sourceTree = "<group>"; };
 		F6753A823D3815DB436415E3 /* Pods_PluginTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_PluginTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -105,8 +101,6 @@
 				AA000000000000000000000A /* Protocols */,
 				50E1A94720377CB70090CE1A /* ObjectDetectionPlugin.swift */,
 				2F98D68124C9AAE400613A4C /* ObjectDetection.swift */,
-				A4000000000000000000000A /* ObjectDetectionPlugin.h */,
-				A5000000000000000000000A /* ObjectDetectionPlugin.m */,
 				50ADFF8C201F53D600D50D53 /* Info.plist */,
 			);
 			path = Plugin;
@@ -190,7 +184,6 @@
 			isa = PBXHeadersBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				A4000000000000000000000B /* ObjectDetectionPlugin.h in Headers */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -414,7 +407,6 @@
 			files = (
 				50E1A94820377CB70090CE1A /* ObjectDetectionPlugin.swift in Sources */,
 				2F98D68224C9AAE500613A4C /* ObjectDetection.swift in Sources */,
-				A5000000000000000000000B /* ObjectDetectionPlugin.m in Sources */,
 				A1000000000000000000000B /* ProcessImageOptions.swift in Sources */,
 				A2000000000000000000000B /* ProcessImageResult.swift in Sources */,
 				A3000000000000000000000B /* CustomError.swift in Sources */,

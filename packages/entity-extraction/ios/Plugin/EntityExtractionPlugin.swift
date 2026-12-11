@@ -6,7 +6,15 @@ import Capacitor
  * here: https://capacitorjs.com/docs/plugins/ios
  */
 @objc(EntityExtractionPlugin)
-public class EntityExtractionPlugin: CAPPlugin {
+public class EntityExtractionPlugin: CAPPlugin, CAPBridgedPlugin {
+    public let identifier = "EntityExtractionPlugin"
+    public let jsName = "EntityExtraction"
+    public let pluginMethods: [CAPPluginMethod] = [
+        CAPPluginMethod(name: "deleteDownloadedModel", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "downloadModel", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "extractEntities", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "getDownloadedModels", returnType: CAPPluginReturnPromise)
+    ]
     public static let tag = "EntityExtraction"
 
     private var implementation: EntityExtraction?
