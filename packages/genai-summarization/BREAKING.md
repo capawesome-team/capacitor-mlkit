@@ -41,7 +41,3 @@ dependencies {
     }
 }
 ```
-
-### Error codes
-
-On Android, `downloadFeature(...)` and `summarize(...)` now reject with the error code `UNAVAILABLE` if the feature is not available on the device, which means that `checkFeatureStatus(...)` resolves with `UNAVAILABLE`. Before, they rejected with the error message of ML Kit and no code. If your app handles this case, check for the `UNAVAILABLE` error code.

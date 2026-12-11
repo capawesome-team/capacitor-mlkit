@@ -12,7 +12,6 @@ import com.google.mlkit.genai.rewriting.Rewriting;
 import com.google.mlkit.genai.rewriting.RewritingRequest;
 import com.google.mlkit.genai.rewriting.RewritingResult;
 import com.google.mlkit.genai.rewriting.RewritingSuggestion;
-import io.capawesome.capacitorjs.plugins.mlkit.genairewriting.classes.CustomExceptions;
 import io.capawesome.capacitorjs.plugins.mlkit.genairewriting.classes.events.DownloadProgressEvent;
 import io.capawesome.capacitorjs.plugins.mlkit.genairewriting.classes.events.InferenceProgressEvent;
 import io.capawesome.capacitorjs.plugins.mlkit.genairewriting.classes.options.FeatureOptions;
@@ -64,10 +63,6 @@ public class GenAiRewriting {
         future.addListener(() -> {
             try {
                 int featureStatus = future.get();
-                if (featureStatus == FeatureStatus.UNAVAILABLE) {
-                    callback.error(CustomExceptions.UNAVAILABLE);
-                    return;
-                }
                 if (featureStatus == FeatureStatus.AVAILABLE) {
                     callback.success();
                     return;
@@ -106,28 +101,17 @@ public class GenAiRewriting {
     public void rewrite(@NonNull RewriteOptions options, @NonNull NonEmptyResultCallback<RewriteResult> callback) {
         Rewriter rewriter = getRewriter(options);
         RewritingRequest request = RewritingRequest.builder(options.getText()).build();
-        ListenableFuture<Integer> featureStatusFuture = rewriter.checkFeatureStatus();
-        featureStatusFuture.addListener(() -> {
+        ListenableFuture<RewritingResult> future = rewriter.runInference(request, additionalText ->
+            plugin.notifyInferenceProgressListeners(new InferenceProgressEvent(additionalText))
+        );
+        future.addListener(() -> {
             try {
-                if (featureStatusFuture.get() == FeatureStatus.UNAVAILABLE) {
-                    callback.error(CustomExceptions.UNAVAILABLE);
-                    return;
+                RewritingResult result = future.get();
+                List<String> results = new ArrayList<>();
+                for (RewritingSuggestion suggestion : result.getResults()) {
+                    results.add(suggestion.getText());
                 }
-                ListenableFuture<RewritingResult> future = rewriter.runInference(request, additionalText ->
-                    plugin.notifyInferenceProgressListeners(new InferenceProgressEvent(additionalText))
-                );
-                future.addListener(() -> {
-                    try {
-                        RewritingResult result = future.get();
-                        List<String> results = new ArrayList<>();
-                        for (RewritingSuggestion suggestion : result.getResults()) {
-                            results.add(suggestion.getText());
-                        }
-                        callback.success(new RewriteResult(results));
-                    } catch (Exception exception) {
-                        callback.error(unwrapException(exception));
-                    }
-                }, executor);
+                callback.success(new RewriteResult(results));
             } catch (Exception exception) {
                 callback.error(unwrapException(exception));
             }

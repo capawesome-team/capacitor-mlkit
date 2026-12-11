@@ -17,7 +17,6 @@ import com.google.mlkit.genai.prompt.Generation;
 import com.google.mlkit.genai.prompt.ImagePart;
 import com.google.mlkit.genai.prompt.TextPart;
 import com.google.mlkit.genai.prompt.java.GenerativeModelFutures;
-import io.capawesome.capacitorjs.plugins.mlkit.genaiprompt.classes.CustomExceptions;
 import io.capawesome.capacitorjs.plugins.mlkit.genaiprompt.classes.events.DownloadProgressEvent;
 import io.capawesome.capacitorjs.plugins.mlkit.genaiprompt.classes.events.InferenceProgressEvent;
 import io.capawesome.capacitorjs.plugins.mlkit.genaiprompt.classes.options.GenerateContentOptions;
@@ -64,10 +63,6 @@ public class GenAiPrompt {
         future.addListener(() -> {
             try {
                 int featureStatus = future.get();
-                if (featureStatus == FeatureStatus.UNAVAILABLE) {
-                    callback.error(CustomExceptions.UNAVAILABLE);
-                    return;
-                }
                 if (featureStatus == FeatureStatus.AVAILABLE) {
                     callback.success();
                     return;
@@ -121,24 +116,13 @@ public class GenAiPrompt {
         requestBuilder.setSeed(options.getSeed());
         requestBuilder.setTemperature(options.getTemperature());
         requestBuilder.setTopK(options.getTopK());
-        ListenableFuture<Integer> featureStatusFuture = generativeModel.checkStatus();
-        featureStatusFuture.addListener(() -> {
+        ListenableFuture<GenerateContentResponse> future = generativeModel.generateContent(requestBuilder.build(), additionalText ->
+            plugin.notifyInferenceProgressListeners(new InferenceProgressEvent(additionalText))
+        );
+        future.addListener(() -> {
             try {
-                if (featureStatusFuture.get() == FeatureStatus.UNAVAILABLE) {
-                    callback.error(CustomExceptions.UNAVAILABLE);
-                    return;
-                }
-                ListenableFuture<GenerateContentResponse> future = generativeModel.generateContent(requestBuilder.build(), additionalText ->
-                    plugin.notifyInferenceProgressListeners(new InferenceProgressEvent(additionalText))
-                );
-                future.addListener(() -> {
-                    try {
-                        GenerateContentResponse response = future.get();
-                        callback.success(new GenerateContentResult(response.getCandidates().get(0).getText()));
-                    } catch (Exception exception) {
-                        callback.error(unwrapException(exception));
-                    }
-                }, executor);
+                GenerateContentResponse response = future.get();
+                callback.success(new GenerateContentResult(response.getCandidates().get(0).getText()));
             } catch (Exception exception) {
                 callback.error(unwrapException(exception));
             }

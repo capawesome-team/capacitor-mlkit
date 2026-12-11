@@ -59,9 +59,7 @@ More methods now reject with the error code `UNAVAILABLE` if the device cannot d
 - On Android and iOS, `checkPermissions()` and `requestPermissions()` reject on a device without a camera, for example the iOS Simulator. Before, they resolved with a permission state.
 - On Android and iOS, `startScan(...)` rejects if the device has no camera with the requested lens facing. On iOS, `scan(...)` does the same. Both no longer ask for the camera permission on such a device.
 - On Android and iOS, `enableTorch()`, `disableTorch()`, `toggleTorch()` and `isTorchEnabled()` reject during a scan if the camera has no torch. Before, the first three resolved without doing anything. `isTorchEnabled()` resolved with `enabled: false` on iOS and with a value that did not match the torch on Android.
-- On Android, `scan(...)` and `installGoogleBarcodeScannerModule()` reject if Google Play services is missing, too old or turned off on the device. In this case, `isGoogleBarcodeScannerModuleAvailable()` now resolves with `available: false`. Before, all three rejected with the error message of Google Play services and no code.
-- On Android, `openSettings()` rejects if the device has no settings screen for apps.
-- On Web, `startScan(...)` rejects if the browser has no `getUserMedia()` or finds no camera.
+- On Web, `startScan(...)` rejects if the browser has no `getUserMedia()`.
 
 On Android, `isTorchAvailable()` now checks the camera of the active scan, as on iOS. Without an active scan, it resolves with `available: false`. Before, it told whether the device has a flash at all. Call it after `startScan(...)` has resolved.
 
