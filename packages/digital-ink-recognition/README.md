@@ -55,6 +55,12 @@ npx cap add ios --packagemanager CocoaPods
 > [!WARNING]
 > Support for Swift Package Manager is experimental. Google ships no Swift packages for ML Kit. With Swift Package Manager this plugin loads ML Kit from [google-mlkit-swiftpm](https://github.com/d-date/google-mlkit-swiftpm), an unofficial community package. It is not from Google and not from us. Its binaries are rebuilt and changed by a third party and may stop working at any time. Use CocoaPods if you need a supported setup.
 
+Add the following resource bundle to your app:
+
+- `MLKitDigitalInkRecognition_resource.bundle`
+
+Download the bundle as a zip file from the [release page of google-mlkit-swiftpm](https://github.com/d-date/google-mlkit-swiftpm/releases/tag/9.0.4) and unzip it. Then add the bundle to your app target in Xcode, so that it is listed under **Build Phases** > **Copy Bundle Resources**.
+
 ## Configuration
 
 No configuration required for this plugin.
