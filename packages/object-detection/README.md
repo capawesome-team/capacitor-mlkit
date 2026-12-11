@@ -40,17 +40,27 @@ npm install @capacitor-mlkit/object-detection
 npx cap sync
 ```
 
-**Attention**: This plugin **only supports CocoaPods** for iOS dependency management. Swift Package Manager (SPM) is not supported for the ML Kit SDK, see [this comment](https://github.com/googlesamples/mlkit/issues/180#issuecomment-1298964099).
-
 ### iOS
 
 #### CocoaPods
 
-Capacitor creates new iOS projects with Swift Package Manager (SPM) by default. This plugin needs CocoaPods, so add the iOS platform with CocoaPods:
+CocoaPods is the supported way to use this plugin on iOS, because Google ships ML Kit only for CocoaPods. Capacitor creates new iOS projects with Swift Package Manager (SPM) by default, so add the iOS platform with CocoaPods:
 
 ```bash
 npx cap add ios --packagemanager CocoaPods
 ```
+
+#### Swift Package Manager
+
+> [!WARNING]
+> Support for Swift Package Manager is experimental. Google ships no Swift packages for ML Kit. With Swift Package Manager this plugin loads ML Kit from [google-mlkit-swiftpm](https://github.com/d-date/google-mlkit-swiftpm), an unofficial community package. It is not from Google and not from us. Its binaries are rebuilt and changed by a third party and may stop working at any time. Use CocoaPods if you need a supported setup.
+
+Add the following resource bundles to your app:
+
+- `MLKitObjectDetectionResources.bundle`
+- `MLKitObjectDetectionCommonResources.bundle`
+
+Download each bundle as a zip file from the [release page of google-mlkit-swiftpm](https://github.com/d-date/google-mlkit-swiftpm/releases/tag/9.0.4) and unzip it. Then add the bundles to your app target in Xcode, so that they are listed under **Build Phases** > **Copy Bundle Resources**.
 
 ## Configuration
 

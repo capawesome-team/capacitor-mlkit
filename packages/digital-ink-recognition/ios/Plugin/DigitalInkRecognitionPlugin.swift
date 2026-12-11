@@ -7,7 +7,15 @@ import MLKitDigitalInkRecognition
  * here: https://capacitorjs.com/docs/plugins/ios
  */
 @objc(DigitalInkRecognitionPlugin)
-public class DigitalInkRecognitionPlugin: CAPPlugin {
+public class DigitalInkRecognitionPlugin: CAPPlugin, CAPBridgedPlugin {
+    public let identifier = "DigitalInkRecognitionPlugin"
+    public let jsName = "DigitalInkRecognition"
+    public let pluginMethods: [CAPPluginMethod] = [
+        CAPPluginMethod(name: "deleteDownloadedModel", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "downloadModel", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "getDownloadedModels", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "recognize", returnType: CAPPluginReturnPromise)
+    ]
     public static let tag = "DigitalInkRecognition"
 
     private var implementation: DigitalInkRecognition?

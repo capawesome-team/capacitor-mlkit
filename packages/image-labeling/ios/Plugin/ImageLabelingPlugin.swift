@@ -8,7 +8,12 @@ import MLKitImageLabeling
  * here: https://capacitorjs.com/docs/plugins/ios
  */
 @objc(ImageLabelingPlugin)
-public class ImageLabelingPlugin: CAPPlugin {
+public class ImageLabelingPlugin: CAPPlugin, CAPBridgedPlugin {
+    public let identifier = "ImageLabelingPlugin"
+    public let jsName = "ImageLabeling"
+    public let pluginMethods: [CAPPluginMethod] = [
+        CAPPluginMethod(name: "processImage", returnType: CAPPluginReturnPromise)
+    ]
     public let tag = "ImageLabeling"
 
     private var implementation: ImageLabeling?

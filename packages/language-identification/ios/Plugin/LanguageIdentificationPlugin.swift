@@ -6,7 +6,13 @@ import Capacitor
  * here: https://capacitorjs.com/docs/plugins/ios
  */
 @objc(LanguageIdentificationPlugin)
-public class LanguageIdentificationPlugin: CAPPlugin {
+public class LanguageIdentificationPlugin: CAPPlugin, CAPBridgedPlugin {
+    public let identifier = "LanguageIdentificationPlugin"
+    public let jsName = "LanguageIdentification"
+    public let pluginMethods: [CAPPluginMethod] = [
+        CAPPluginMethod(name: "identifyLanguage", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "identifyPossibleLanguages", returnType: CAPPluginReturnPromise)
+    ]
     public static let tag = "LanguageIdentification"
 
     private var implementation: LanguageIdentification?

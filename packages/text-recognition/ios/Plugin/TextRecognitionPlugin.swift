@@ -8,7 +8,12 @@ import MLKitTextRecognition
  * here: https://capacitorjs.com/docs/plugins/ios
  */
 @objc(TextRecognitionPlugin)
-public class TextRecognitionPlugin: CAPPlugin {
+public class TextRecognitionPlugin: CAPPlugin, CAPBridgedPlugin {
+    public let identifier = "TextRecognitionPlugin"
+    public let jsName = "TextRecognition"
+    public let pluginMethods: [CAPPluginMethod] = [
+        CAPPluginMethod(name: "processImage", returnType: CAPPluginReturnPromise)
+    ]
     public let tag = "TextRecognition"
 
     private var implementation: TextRecognition?
