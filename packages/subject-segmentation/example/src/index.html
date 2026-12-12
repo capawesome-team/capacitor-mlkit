@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>ML Kit Subject Segmentation</title>
+    <meta
+      name="viewport"
+      content="viewport-fit=cover, width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="msapplication-tap-highlight" content="no" />
+
+    <script
+      type="module"
+      src="https://cdn.jsdelivr.net/npm/@ionic/core/dist/ionic/ionic.esm.js"
+    ></script>
+    <script
+      nomodule
+      src="https://cdn.jsdelivr.net/npm/@ionic/core/dist/ionic/ionic.js"
+    ></script>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@ionic/core/css/ionic.bundle.css"
+    />
+
+    <script type="module" src="./js/script.js"></script>
+  </head>
+  <body>
+    <ion-app>
+      <ion-header>
+        <ion-toolbar>
+          <ion-title>ML Kit Subject Segmentation</ion-title>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content class="ion-padding">
+        <ion-button id="pick-image" expand="block">Pick Image</ion-button>
+        <ion-item>
+          <ion-label id="file" class="ion-text-wrap">File: -</ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-input
+            id="width"
+            type="number"
+            label="Width"
+            label-placement="stacked"
+            placeholder="Original width"
+          ></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-input
+            id="height"
+            type="number"
+            label="Height"
+            label-placement="stacked"
+            placeholder="Original height"
+          ></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-input
+            id="confidence"
+            type="number"
+            label="Confidence"
+            label-placement="stacked"
+            min="0"
+            max="1"
+            step="0.1"
+            value="0.9"
+          ></ion-input>
+        </ion-item>
+        <ion-button id="process-image" expand="block">Process Image</ion-button>
+        <ion-button
+          id="is-google-subject-segmentation-module-available"
+          expand="block"
+          >Is Module Available</ion-button
+        >
+        <ion-button
+          id="install-google-subject-segmentation-module"
+          expand="block"
+          >Install Module</ion-button
+        >
+        <ion-button id="add-listener" expand="block" fill="outline"
+          >Add Listener</ion-button
+        >
+        <ion-button id="remove-all-listeners" expand="block" fill="outline"
+          >Remove All Listeners</ion-button
+        >
+        <ion-item>
+          <ion-label id="result" class="ion-text-wrap">Result: -</ion-label>
+        </ion-item>
+      </ion-content>
+    </ion-app>
+  </body>
+</html>
