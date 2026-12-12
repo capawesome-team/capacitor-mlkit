@@ -19,3 +19,6 @@
 # If you keep the line number information, uncomment this to
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
+
+# ML Kit still uses a firebase-components version whose keep rule does not keep the registrar constructors. AGP 9 no longer keeps them with the class.
+-keep class * implements com.google.firebase.components.ComponentRegistrar { <init>(); }
