@@ -24,7 +24,7 @@ let package = Package(
                 .product(name: "MLKitTextRecognitionJapanese", package: "google-mlkit-swiftpm"),
                 .product(name: "MLKitTextRecognitionKorean", package: "google-mlkit-swiftpm")
             ],
-            path: "ios/Plugin",
+            path: "ios/Sources/TextRecognitionPlugin",
             linkerSettings: [.unsafeFlags(["-ObjC"])])
     ]
 )

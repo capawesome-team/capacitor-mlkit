@@ -20,7 +20,7 @@ let package = Package(
                 .product(name: "Capacitor", package: "capacitor"),
                 .product(name: "MLKitDigitalInkRecognition", package: "google-mlkit-swiftpm")
             ],
-            path: "ios/Plugin",
+            path: "ios/Sources/DigitalInkRecognitionPlugin",
             linkerSettings: [.unsafeFlags(["-ObjC"])])
     ]
 )

@@ -21,7 +21,7 @@ let package = Package(
                 .product(name: "MLKitPoseDetection", package: "google-mlkit-swiftpm"),
                 .product(name: "MLKitPoseDetectionAccurate", package: "google-mlkit-swiftpm")
             ],
-            path: "ios/Plugin",
+            path: "ios/Sources/PoseDetectionPlugin",
             linkerSettings: [.unsafeFlags(["-ObjC"])])
     ]
 )
