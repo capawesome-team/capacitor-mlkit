@@ -27,6 +27,11 @@ const runWithResult = async callback => {
 
 const isChecked = selector => document.querySelector(selector).checked;
 
+const getOptionalNumber = selector => {
+  const value = document.querySelector(selector).value;
+  return value === '' ? undefined : Number(value);
+};
+
 const getDetectionOptions = () => ({
   performanceMode: Number(document.querySelector('#performance-mode').value),
   landmarkMode: isChecked('#detect-landmarks')
@@ -38,7 +43,7 @@ const getDetectionOptions = () => ({
   classificationMode: isChecked('#classify-faces')
     ? ClassificationMode.All
     : ClassificationMode.None,
-  minFaceSize: parseFloat(document.querySelector('#min-face-size').value),
+  minFaceSize: getOptionalNumber('#min-face-size'),
   enableTracking: isChecked('#enable-tracking'),
 });
 

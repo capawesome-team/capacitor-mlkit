@@ -16,10 +16,15 @@ const runWithResult = async callback => {
   }
 };
 
+const getOptionalNumber = selector => {
+  const value = document.querySelector(selector).value;
+  return value === '' ? undefined : Number(value);
+};
+
 const getScanOptions = () => ({
   galleryImportAllowed: document.querySelector('#gallery-import-allowed')
     .checked,
-  pageLimit: Number(document.querySelector('#page-limit').value),
+  pageLimit: getOptionalNumber('#page-limit'),
   resultFormats: document.querySelector('#result-formats').value,
   scannerMode: document.querySelector('#scanner-mode').value,
 });
