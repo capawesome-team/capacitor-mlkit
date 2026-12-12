@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>ML Kit Document Scanner</title>
+    <meta
+      name="viewport"
+      content="viewport-fit=cover, width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="msapplication-tap-highlight" content="no" />
+
+    <script
+      type="module"
+      src="https://cdn.jsdelivr.net/npm/@ionic/core/dist/ionic/ionic.esm.js"
+    ></script>
+    <script
+      nomodule
+      src="https://cdn.jsdelivr.net/npm/@ionic/core/dist/ionic/ionic.js"
+    ></script>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@ionic/core/css/ionic.bundle.css"
+    />
+
+    <script type="module" src="./js/script.js"></script>
+  </head>
+  <body>
+    <ion-app>
+      <ion-header>
+        <ion-toolbar>
+          <ion-title>ML Kit Document Scanner</ion-title>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content class="ion-padding">
+        <ion-item>
+          <ion-toggle id="gallery-import-allowed"
+            >Allow gallery import</ion-toggle
+          >
+        </ion-item>
+        <ion-item>
+          <ion-input
+            id="page-limit"
+            type="number"
+            label="Page limit"
+            label-placement="stacked"
+            min="1"
+            value="10"
+          ></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-select
+            id="result-formats"
+            label="Result formats"
+            value="JPEG_PDF"
+            interface="popover"
+          >
+            <ion-select-option value="JPEG_PDF">JPEG and PDF</ion-select-option>
+            <ion-select-option value="JPEG">JPEG</ion-select-option>
+            <ion-select-option value="PDF">PDF</ion-select-option>
+          </ion-select>
+        </ion-item>
+        <ion-item>
+          <ion-select
+            id="scanner-mode"
+            label="Scanner mode"
+            value="FULL"
+            interface="popover"
+          >
+            <ion-select-option value="FULL">Full</ion-select-option>
+            <ion-select-option value="BASE_WITH_FILTER"
+              >Base with filter</ion-select-option
+            >
+            <ion-select-option value="BASE">Base</ion-select-option>
+          </ion-select>
+        </ion-item>
+        <ion-button id="scan-document" expand="block">Scan Document</ion-button>
+        <ion-button
+          id="is-google-document-scanner-module-available"
+          expand="block"
+          >Is Module Available</ion-button
+        >
+        <ion-button id="install-google-document-scanner-module" expand="block"
+          >Install Module</ion-button
+        >
+        <ion-button id="add-listener" expand="block" fill="outline"
+          >Add Listener</ion-button
+        >
+        <ion-button id="remove-all-listeners" expand="block" fill="outline"
+          >Remove All Listeners</ion-button
+        >
+        <ion-item>
+          <ion-label id="result" class="ion-text-wrap">Result: -</ion-label>
+        </ion-item>
+      </ion-content>
+    </ion-app>
+  </body>
+</html>
