@@ -24,6 +24,7 @@ The Selfie Segmentation plugin is typically used to separate a person from the b
 | 8.x.x          | 8.x.x             | Deprecated     |
 | 7.x.x          | 7.x.x             | Deprecated     |
 | 6.x.x          | 6.x.x             | Deprecated     |
+| 5.x.x          | 5.x.x             | Deprecated     |
 
 ## Installation
 
@@ -190,7 +191,7 @@ This plugin uses the [Google ML Kit](https://developers.google.com/ml-kit):
 
 ## Newsletter
 
-Stay up to date with the latest news and updates about the Capawesome, Capacitor, and Ionic ecosystem by subscribing to our [Capawesome Newsletter](https://cloud.capawesome.io/newsletter/).
+Stay up to date with the latest news and updates about the Capawesome, Capacitor, and Ionic ecosystem by subscribing to our [Capawesome Newsletter](https://capawesome.io/newsletter/).
 
 ## Changelog
 
