@@ -22,6 +22,7 @@ The Subject Segmentation plugin is typically used to separate the subject of a p
 | -------------- | ----------------- | -------------- |
 | 9.x.x          | >=9.x.x           | Active support |
 | 8.x.x          | 8.x.x             | Deprecated     |
+| 7.x.x          | 7.x.x             | Deprecated     |
 
 ## Installation
 

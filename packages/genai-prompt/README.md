@@ -2,9 +2,6 @@
 
 Unofficial Capacitor plugin for the [ML Kit GenAI Prompt API](https://developers.google.com/ml-kit/genai/prompt).[^1]
 
-> [!WARNING]
-> The ML Kit GenAI APIs are currently in **beta**. The API surface and behavior may change in future releases.
-
 <div class="capawesome-z29o10a">
   <a href="https://capawesome.io/" target="_blank">
     <img alt="Thousands of teams ship faster with Capawesome Cloud Native Builds and Live Updates" src="https://capawesome.io/assets/banners/cloud-teams-ship-faster-with-capacitor.png" />
